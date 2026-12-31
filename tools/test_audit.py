@@ -101,7 +101,7 @@ class AuditTests(unittest.TestCase):
     def test_payload_disclosure(self):
         for target in TARGETS:
             mac = target.startswith("macos")
-            root = "RLxMusic Community.app/Contents/Resources/" if mac else "RLxMusic/"
+            root = "RLxMusic.app/Contents/Resources/" if mac else "RLxMusic/"
             for valid in (True, False):
                 inner = io.BytesIO()
                 with ZipFile(inner, "w") as z:

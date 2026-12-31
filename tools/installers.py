@@ -40,7 +40,7 @@ def run(*args, **kwargs):
 
 
 def unpack(archive, report, root, target):
-    prefix = "RLxMusic Community.app/" if target.startswith("macos") else "RLxMusic/"
+    prefix = "RLxMusic.app/" if target.startswith("macos") else "RLxMusic/"
     with ZipFile(archive) as z:
         expected = {prefix + name: value for name, value in report["files"].items()}
         if len(z.namelist()) != len(expected) or set(z.namelist()) != set(expected):
@@ -61,16 +61,16 @@ def deb(payload, root, output, v):
     binary.parent.mkdir(parents=True)
     shutil.copyfile(payload / "rlxmusic", binary)
     binary.chmod(0o755)
-    doc = pkg / "usr/share/doc/rlxmusic-community"
+    doc = pkg / "usr/share/doc/rlxmusic"
     doc.mkdir(parents=True)
     for name in ("LICENSE", "NOTICE", "ThirdPartyNotices.zip", "README.txt"):
         shutil.copyfile(payload / name, doc / name)
-    icon = pkg / "usr/share/icons/hicolor/256x256/apps/rlxmusic-community.png"
+    icon = pkg / "usr/share/icons/hicolor/256x256/apps/rlxmusic.png"
     icon.parent.mkdir(parents=True)
     shutil.copyfile("assets/icon.iconset/icon_256x256.png", icon)
-    desktop = pkg / "usr/share/applications/rlxmusic-community.desktop"
+    desktop = pkg / "usr/share/applications/rlxmusic.desktop"
     desktop.parent.mkdir(parents=True)
-    desktop.write_text("[Desktop Entry]\nName=RLxMusic Community\nExec=rlxmusic\nIcon=rlxmusic-community\n"
+    desktop.write_text("[Desktop Entry]\nName=RLxMusic\nExec=rlxmusic\nIcon=rlxmusic\n"
                        "Type=Application\nCategories=AudioVideo;Audio;Player;\nTerminal=false\n")
     run("desktop-file-validate", desktop)
     (root / "debian").mkdir()
@@ -82,9 +82,9 @@ def deb(payload, root, output, v):
         raise ValueError("Cannot determine runtime dependencies")
     (pkg / "DEBIAN").mkdir()
     (pkg / "DEBIAN/control").write_text(
-        f"Package: rlxmusic-community\nVersion: {v}\nArchitecture: amd64\n"
+        f"Package: rlxmusic\nConflicts: rlxmusic-community\nReplaces: rlxmusic-community\nVersion: {v}\nArchitecture: amd64\n"
         "Maintainer: RLxMusic Contributors <contributors@users.noreply.github.com>\n"
-        f"Depends: {libraries[1]}, libvulkan1, libxkbcommon0\nDescription: RLxMusic Community desktop player\n")
+        f"Depends: {libraries[1]}, libvulkan1, libxkbcommon0\nDescription: RLxMusic desktop player\n")
     run("dpkg-deb", "--build", "--root-owner-group", pkg, output)
     run("dpkg-deb", "--extract", output, root / "check")
     for item in (pkg / "usr").rglob("*"):
@@ -109,7 +109,7 @@ def build(target, folder):
             run("codesign", "--verify", "--strict", "--deep", payload)
             (payload.parent / "Applications").symlink_to("/Applications")
             run("hdiutil", "create", "-format", "UDZO", "-srcfolder", payload.parent,
-                "-volname", "RLxMusic Community", installer)
+                "-volname", "RLxMusic", installer)
             run("hdiutil", "verify", installer)
         elif target == "windows":
             for lib in report["libraries"]:

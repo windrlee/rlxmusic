@@ -63,7 +63,7 @@ fn update(tasks: &Mutex<Vec<Task>>, id: &str, f: impl FnOnce(&mut Task)) {
 #[cfg(feature = "bili")]
 fn default_dir(data_dir: &Path) -> PathBuf {
     match std::env::var_os("HOME").or_else(|| std::env::var_os("USERPROFILE")) {
-        Some(home) => PathBuf::from(home).join("Music").join("RLxMusic Community").join("Bilibili"),
+        Some(home) => PathBuf::from(home).join("Music").join("RLxMusic").join("Bilibili"),
         None => data_dir.join("bilibili"),
     }
 }

@@ -82,7 +82,7 @@ def stage(binary, destination):
         if term.strip() and term.casefold().encode() in data.lower():
             raise ValueError("Private term in executable")
     destination.mkdir(mode=0o700, exist_ok=False)
-    app = destination / "RLxMusic Community.app"
+    app = destination / "RLxMusic.app"
     contents = app / "Contents"
     resources = contents / "Resources"
     resources.mkdir(parents=True)
@@ -106,7 +106,7 @@ def stage(binary, destination):
         if {(r["package"],r["version"]) for r in rows} != keys or z.testzip():
             raise ValueError("Packaged notices do not match dependency graph")
     version = tomllib.loads(Path("Cargo.toml").read_text())["workspace"]["package"]["version"]
-    info = dict(CFBundleName=app.stem, CFBundleIdentifier="org.rlxmusic.community",
+    info = dict(CFBundleName=app.stem, CFBundleIdentifier="org.rlxmusic.desktop",
                 CFBundleExecutable="rlxmusic", CFBundlePackageType="APPL",
                 CFBundleShortVersionString=version.split("-")[0], CFBundleVersion="1",
                 CFBundleIconFile="icon.icns", NSHighResolutionCapable=True, LSMinimumSystemVersion="12.0")

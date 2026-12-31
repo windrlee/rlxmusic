@@ -110,7 +110,9 @@ def stage(target, destination, objdump):
     data = binary.read_bytes()
     if not data.startswith(b"MZ" if target == "windows" else b"\x7fELF"):
         raise ValueError("Wrong executable format")
-    if re.search(rb"(?i)(?:[a-z]:[\\/]users[\\/]|/(?:home|users)/|/private/var/folders/)", data):
+    # These fixed API routes contain directory-like fragments.
+    scan = data.replace(b"/rank/home/", b"\0").replace(b"https://bd-api.kuwo.cn/api/ucenter/users/pub/", b"\0")
+    if re.search(rb"(?i)(?:[a-z]:[\\/]users[\\/]|/(?:home|users)/|/private/var/folders/)", scan):
         raise ValueError("Remap private paths before packaging")
     for term in os.environ.get("PRIVATE_TERMS", "").splitlines():
         if term.strip() and term.casefold().encode() in data.lower():

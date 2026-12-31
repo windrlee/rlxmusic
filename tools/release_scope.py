@@ -32,7 +32,7 @@ def disclosed(key, entry):
 def verify_payload(path, target, current=False):
     """Check both the user-facing disclosure and the copies inside the notice bundle."""
     mac = target.startswith("macos")
-    root = "RLxMusic Community.app/Contents/Resources/" if mac else "RLxMusic/"
+    root = "RLxMusic.app/Contents/Resources/" if mac else "RLxMusic/"
     with zipfile.ZipFile(path) as package:
         text = package.read(root + ("Usage.txt" if mac else "README.txt"))
         data = package.read(root + "ThirdPartyNotices.zip")

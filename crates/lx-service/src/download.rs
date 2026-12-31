@@ -2,7 +2,7 @@
 //!
 //! 与「播放缓存」（`audiocache.rs`）的区别：
 //! - 缓存是**临时**的，会被 LRU 淘汰、用户随时可清；
-//! - 下载是**用户资产**，落到用户选的目录（默认 `~/Music/RLxMusic Community`），带标签/封面/歌词，
+//! - 下载是**用户资产**，落到用户选的目录（默认 `~/Music/RLxMusic`），带标签/封面/歌词，
 //!   随后被「本地音乐」扫到（`local.rs` 的 `localAddDir` 会自动加这个目录）。
 //!
 //! 任务模型借官方 `store/download`：排队 → 下载 → 写标签 → 完成/失败，
@@ -57,8 +57,8 @@ pub struct Downloads {
 
 fn default_dir() -> PathBuf {
     match std::env::var_os("HOME").or_else(|| std::env::var_os("USERPROFILE")) {
-        Some(home) => PathBuf::from(home).join("Music").join("RLxMusic Community"),
-        None => std::env::temp_dir().join("RLxMusic Community"),
+        Some(home) => PathBuf::from(home).join("Music").join("RLxMusic"),
+        None => std::env::temp_dir().join("RLxMusic"),
     }
 }
 

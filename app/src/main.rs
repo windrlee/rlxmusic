@@ -5250,7 +5250,7 @@ impl LxApp {
                     let script = format!(
                         "/*\n * @name selftest-src-{uniq}\n * @version 1.0.0\n * @author test\n */\n"
                     );
-                    let tmp = std::env::temp_dir().join(format!("rlx-community-selftest-{uniq}.js"));
+                    let tmp = std::env::temp_dir().join(format!("rlxmusic-selftest-{uniq}.js"));
                     let imported = match std::fs::write(&tmp, script) {
                         Ok(()) => match std::fs::read_to_string(&tmp) {
                             Ok(text) => match svc.call("userApiImport", json!({ "script": text })).await {
@@ -11232,7 +11232,7 @@ impl LxApp {
                 {
                     let mut b: Vec<AnyElement> = Vec::new();
                     let dl_dir_now = if self.dl_dir.is_empty() {
-                        "（默认：~/Music/RLxMusic Community）".to_string()
+                        "（默认：~/Music/RLxMusic）".to_string()
                     } else {
                         self.dl_dir.clone()
                     };
@@ -13379,8 +13379,10 @@ fn read_source_file(path: &std::path::Path) -> std::io::Result<String> {
 }
 
 fn dirs_default_dir() -> std::path::PathBuf {
-    dirs::data_dir()
-        .expect("需要独立的用户数据目录").join("rlxmusic-community")
+    let root = dirs::data_dir().expect("需要独立的用户数据目录");
+    let legacy = root.join("rlxmusic-community");
+    let current = root.join("rlxmusic-desktop");
+    if !current.exists() && legacy.is_dir() { legacy } else { current }
 }
 
 fn now_secs() -> u64 {
