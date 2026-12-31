@@ -1,43 +1,38 @@
-# RLxMusic
+<p align="center">
+  <img src="assets/icon.iconset/icon_256x256.png" width="96" alt="RLxMusic">
+</p>
 
-RLxMusic 是用 Rust 和 GPUI 开发的桌面音乐播放器。支持本地音乐、歌单收藏、榜单、小窗播放和同步歌词。
+<h1 align="center">RLxMusic</h1>
 
-## 快速开始
+<p align="center">一款原生桌面音乐播放器，支持本地音乐、在线歌单和小窗播放。<br>无需注册，没有广告。</p>
 
-1. 在 [Releases](../../releases) 选择与你的系统匹配的安装包。macOS 请区分 Intel 和 Apple Silicon。
-2. 首次使用可直接导入本地音乐。在线播放需要在设置中自行导入可信且有权使用的音源脚本。
-3. 首个公开测试版 v0.1.0 的 macOS 包使用临时签名，未经公证。Windows 和 Linux 包未签名。下载后请核对同一版本的 `SHA256SUMS`。
+## 主要功能
 
-## 免责声明
+- **多源搜索**　一次搜索多个平台，自动合并重复歌曲，播放失败时尝试备用音源。
+- **沉浸听歌**　打开播放页，跟随逐字歌词听歌，也可以在侧栏查看歌词。
+- **管理曲库**　播放本地音乐，浏览排行榜，把喜欢的歌曲收进自己的歌单。
+- **本地保存**　歌单、播放队列和偏好设置保存在你的设备上。
 
-RLxMusic 是供非商业学习和研究使用的播放器，不随附或分发歌曲、音源脚本或音源列表。五个平台的在线播放地址由用户自行导入的脚本提供。请只使用有权使用的来源和内容，遵守当地法律和平台条款，尊重版权，支持正版。
+## 开始使用
 
-搜索、榜单、歌单、歌词等功能参考或移植自 [LX Music Desktop](https://github.com/lyswhut/lx-music-desktop) 和 LX Music AM，详见 [NOTICE](NOTICE) 和[上游补充说明](licenses/LX-Desktop-supplement.txt)。本项目与各平台无隶属或背书关系。
+从 [Releases](../../releases) 下载对应系统的安装包。打开「本地音乐」，点击「添加文件夹」，即可播放电脑里的歌曲。
 
-**源码及安装包免责声明**　播放器不附带音源，使用或分发时仍须遵守第三方服务条款。详见[安装包已知风险](docs/source-policy.md#packages)。　KW、KG、TX 即使未导入音源也可请求搜索、歌单、歌词等数据。源码许可不授予平台接口或内容的使用权。本项目未确认取得 TME 专项授权。使用或再分发前，请核对适用的平台协议和[已知风险](docs/source-policy.md#tme)。
+如需在线播放，前往「设置 → 自定义源」，通过文件或链接导入你有权使用的 LX 兼容音源脚本。只导入可信脚本，脚本可以访问网络。
 
-## 使用边界
+| 常用快捷键 | 操作 |
+| --- | --- |
+| 空格 | 播放或暂停 |
+| ← / → | 快退或快进 5 秒 |
+| ⌘ / Ctrl + ← 或 → | 上一首或下一首 |
+| ⌘ / Ctrl + F | 搜索 |
+| Esc | 退出沉浸播放或收起侧栏 |
 
-- 支持本地音乐、收藏、播放队列、小窗和歌词。没有随附歌曲、可用音源脚本、源目录或推荐链接。
-- 在线播放需要在设置里主动导入有权使用的兼容脚本。首次启动不读取命令行或环境变量中的脚本。已经导入的脚本会在重启时恢复，包括备用源。
-- 无播放源时仍可向平台请求搜索、热榜、歌单、图片、歌词等数据。启动可能联网。平台客户端要求 HTTPS。用户脚本仍可发起明文 HTTP 请求。请勿输入敏感信息。
-- 脚本是可联网的第三方程序。只导入已审查的可信脚本。远程导入只接受 HTTPS 直链，不跟随重定向，限制 2 MiB。请勿在链接中放入令牌。
-- B 站服务模块默认不编译，完整模式可独立解析地址和下载音频。请查看[使用说明](docs/source-policy.md)。
+## 使用声明
 
-## 缓存与数据
+RLxMusic 供非商业学习和研究使用，不提供歌曲或音源脚本。未导入音源时，搜索、榜单和歌词等功能仍可能联网。项目未确认取得 TME 专项授权。请尊重版权，遵守[平台条款](docs/source-policy.md#tme)，并阅读[安装包使用说明](docs/source-policy.md#packages)。
 
-桌面程序使用独立音频缓存目录。启动时检查索引，运行期间每五分钟检查一次，按写入时间清理已满 23 小时 55 分钟的索引音频、远程封面缓存、服务端内存歌词和评论。重复播放不延长期限。关机、休眠、文件占用或索引损坏可使实际清理推迟。此机制不清除旧版目录、用户下载、本地音乐、收藏或第三方脚本自行保存的数据。上游补充说明涉及 24 小时清理和非商业用途，请核对使用条件。
+## 致谢与许可
 
-## 本地构建
+基于 Rust 和 [GPUI](https://github.com/zed-industries/gpui) 构建。感谢 [lx-music-desktop](https://github.com/lyswhut/lx-music-desktop) 和 [lx-music-am](https://github.com/xiehuanyi/lx-music-am)。
 
-安装 Rustup 和系统编译依赖后，在项目根目录执行。工具链由 rust-toolchain.toml 指定。macOS 需要 Metal 编译工具，Linux 系统依赖见 CI，Windows 安装含 fxc.exe 的 Windows SDK，使用 GNU 工具链和 cargo win-build --locked。
-
-```sh
-cargo build --locked -p rlxmusic
-cargo test --locked --workspace --lib --bins --test sandbox
-python3 tools/review.py
-```
-
-工作区测试不主动运行平台实网用例。缓存测试需要本机回环监听权限。许可证声明见 LICENSE 和 NOTICE，待核验部分见 [清单](docs/review.json)。
-
-在「设置 → 缓存管理」中可分别清理音频和封面、歌词、评论缓存。后者同时清理最近的 TX 搜索缓存。清理缓存不删除下载或收藏。WY 歌单的会话凭据不随新曲库备份和播放队列保存，重启后访问受限歌单可能需要重新提供。请勿分享含凭据的旧备份。
+[构建与分发](docs/distribution.md) · [Apache-2.0](LICENSE) · [第三方声明](NOTICE)
