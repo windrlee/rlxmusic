@@ -1,0 +1,10 @@
+*.sh text eol=lf
+
+/vendor/js/* -text
+/licenses/* -text
+/crates/lx-userapi/src/js/buffer.js -text
+
+/licenses/upstream/* -text
+/docs/*.tsv text eol=lf
+/NOTICE text eol=lf
+/LICENSE -text

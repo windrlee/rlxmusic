@@ -1,0 +1,4 @@
+# Windows GNU requires Windows SDK and MinGW.
+[alias]
+win-build = ["build", "-p", "rlxmusic", "--config", ".cargo/config-windows.toml"]
+win-test = ["test", "-p", "rlxmusic", "--bin", "rlxmusic", "--config", ".cargo/config-windows.toml"]

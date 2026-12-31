@@ -1,0 +1,150 @@
+name: Build four installers into a draft
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+concurrency:
+  group: community-draft
+  cancel-in-progress: false
+env:
+  PYTHONUTF8: '1'
+  CARGO_INCREMENTAL: '0'
+  CARGO_PROFILE_TEST_DEBUG: '0'
+jobs:
+  prepare:
+    if: >-
+      github.event.repository.visibility == 'public' &&
+      github.event.repository.private == false &&
+      github.event.repository.fork == false &&
+      ((github.event_name == 'workflow_dispatch' &&
+      github.ref == format('refs/heads/{0}', github.event.repository.default_branch)) ||
+      (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') && !github.event.deleted))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    outputs:
+      rid: ${{ steps.draft.outputs.rid }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Check source inventory and release tooling
+        run: |
+          python tools/review.py
+          python tools/bundle_js.py --check
+          python tools/upstream.py
+          python tools/platforms.py
+          python tools/sources.py
+          python tools/test_audit.py
+          python tools/test_draft.py
+      - id: draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python tools/draft.py prepare
+  build:
+    needs: prepare
+    if: github.event.repository.visibility == 'public' && needs.prepare.outputs.rid != ''
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: macos-intel
+            runner: macos-15-intel
+          - target: macos-arm
+            runner: macos-15
+          - target: linux
+            runner: ubuntu-24.04
+          - target: windows
+            runner: windows-2025
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 100
+    permissions:
+      contents: write
+    defaults:
+      run:
+        shell: bash
+    env:
+      PLATFORM: ${{ matrix.target }}
+      OUTPUT: ${{ github.workspace }}/../draft-output
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Install Debian build dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential pkg-config binutils libxkbcommon-dev libxkbcommon-x11-dev libwayland-dev libvulkan-dev libasound2-dev libfontconfig1-dev libssl-dev libxcb1-dev libxcb-xkb-dev libx11-xcb-dev libx11-dev libxrender-dev libxi-dev libxrandr-dev libxcursor-dev libxkbfile-dev libclang-dev libudev-dev libdbus-1-dev libzstd-dev libfreetype6-dev dpkg-dev desktop-file-utils
+      - name: Configure MinGW and NSIS
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          git config --global core.autocrlf false
+          $v = python -c "import tomllib; print(tomllib.load(open('rust-toolchain.toml','rb'))['toolchain']['channel'])"
+          $toolchain = "$v-x86_64-pc-windows-gnu"
+          rustup toolchain install $toolchain --profile minimal
+          if ($LASTEXITCODE) { throw "Rust toolchain unavailable" }
+          "RUSTUP_TOOLCHAIN=$toolchain" >> $env:GITHUB_ENV
+          if (Test-Path C:\mingw64\bin\gcc.exe) { 'C:\mingw64\bin' >> $env:GITHUB_PATH }
+          $nsis = "${env:ProgramFiles(x86)}\NSIS"
+          if (!(Test-Path "$nsis\makensis.exe")) { choco install nsis -y --no-progress }
+          if (!(Test-Path "$nsis\makensis.exe")) { throw "NSIS missing" }
+          $nsis >> $env:GITHUB_PATH
+      - name: Verify locked dependencies
+        run: |
+          cargo fetch --locked
+          python tools/inventory.py --all-targets --strict
+          git diff --exit-code -- docs/dependencies.tsv
+      - name: Test and package the default build
+        run: |
+          export CARGO_NET_OFFLINE=true
+          args=()
+          if [[ "$PLATFORM" == windows ]]; then args+=(--config .cargo/config-windows.toml); fi
+          cargo test --offline --locked --workspace --lib --bins --test sandbox "${args[@]}"
+          for mode in bili-metadata bili; do
+            cargo test --offline --locked -p lx-service --lib --features "$mode" "${args[@]}" shell_tests
+          done
+          if [[ "$PLATFORM" == macos-* ]]; then
+            export RUSTFLAGS="--remap-path-prefix=$HOME=/build --remap-path-prefix=$PWD=/src"
+            cargo build --offline --locked --release -p rlxmusic
+            python tools/mac_review.py target/release/rlxmusic "$OUTPUT"
+          else
+            python tools/portable_review.py "$PLATFORM" "$OUTPUT"
+          fi
+          python tools/installers.py "$PLATFORM" "$OUTPUT"
+      - name: Attach only verified files to the draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DRAFT_ID: ${{ needs.prepare.outputs.rid }}
+        run: python tools/draft.py upload "$PLATFORM" "$OUTPUT"
+  checksums:
+    needs: [prepare, build]
+    if: github.event.repository.visibility == 'public' && needs.build.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Verify all twelve draft assets and append SHA256SUMS
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DRAFT_ID: ${{ needs.prepare.outputs.rid }}
+        run: python tools/draft.py finish

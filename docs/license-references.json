@@ -1,0 +1,62 @@
+{
+  "anes 0.1.6": [
+    "Apache-2.0",
+    "LICENSE",
+    "1eb85fc97224598dad1852b5d6483bbcf0aa8608790dcc657a5a2a761ae9c8c6"
+  ],
+  "dasp_sample 0.11.0": [
+    "Apache-2.0",
+    "LICENSE",
+    "1eb85fc97224598dad1852b5d6483bbcf0aa8608790dcc657a5a2a761ae9c8c6"
+  ],
+  "dwrote 0.11.5": [
+    "MPL-2.0",
+    "licenses/upstream/f4bbcd200ad42bbb2fe2faf67e87e8619fafc17a.txt",
+    "c76f740d1521b9bed9ca7a04ad526c310493c62621b1341d623b431736533b30"
+  ],
+  "gl_generator 0.14.0": [
+    "Apache-2.0",
+    "LICENSE",
+    "1eb85fc97224598dad1852b5d6483bbcf0aa8608790dcc657a5a2a761ae9c8c6"
+  ],
+  "khronos_api 3.1.0": [
+    "Apache-2.0",
+    "LICENSE",
+    "1eb85fc97224598dad1852b5d6483bbcf0aa8608790dcc657a5a2a761ae9c8c6"
+  ],
+  "ndk-context 0.1.1": [
+    "Apache-2.0",
+    "LICENSE",
+    "1eb85fc97224598dad1852b5d6483bbcf0aa8608790dcc657a5a2a761ae9c8c6"
+  ],
+  "pathfinder_geometry 0.5.1": [
+    "Apache-2.0",
+    "LICENSE",
+    "1eb85fc97224598dad1852b5d6483bbcf0aa8608790dcc657a5a2a761ae9c8c6"
+  ],
+  "r-efi 5.3.0": [
+    "Apache-2.0",
+    "LICENSE",
+    "1eb85fc97224598dad1852b5d6483bbcf0aa8608790dcc657a5a2a761ae9c8c6"
+  ],
+  "r-efi 6.0.0": [
+    "Apache-2.0",
+    "LICENSE",
+    "1eb85fc97224598dad1852b5d6483bbcf0aa8608790dcc657a5a2a761ae9c8c6"
+  ],
+  "seahash 4.1.0": [
+    "MIT",
+    "licenses/upstream/9cf106272ac3b56b0c4c80218e8fc10a664ca5f4.txt",
+    "508a77d2e7b51d98adeed32648ad124b7b30241a8e70b2e72c99f92d8e5874d1"
+  ],
+  "winapi-i686-pc-windows-gnu 0.4.0": [
+    "Apache-2.0",
+    "LICENSE",
+    "1eb85fc97224598dad1852b5d6483bbcf0aa8608790dcc657a5a2a761ae9c8c6"
+  ],
+  "winapi-x86_64-pc-windows-gnu 0.4.0": [
+    "Apache-2.0",
+    "LICENSE",
+    "1eb85fc97224598dad1852b5d6483bbcf0aa8608790dcc657a5a2a761ae9c8c6"
+  ]
+}

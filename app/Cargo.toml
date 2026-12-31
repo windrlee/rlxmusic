@@ -1,0 +1,85 @@
+[package]
+name = "rlxmusic"
+version.workspace = true
+edition = "2024"
+license.workspace = true
+description = "RLxMusic — 纯 Rust + GPUI 音乐播放器（无 WebView）"
+
+[dependencies]
+# 固定 rev：gpui 是 pre-1.0，浮动版本会带来破坏性变更。
+gpui = { git = "https://github.com/zed-industries/gpui", rev = "b17388eec520202445d1828b3f616aa64371f4ea" }
+# macOS 必须 font-kit（字形绘制）；Linux/FreeBSD 额外要 wayland/x11；Windows 不需要（开了也只是空映射）。
+# 注意：`wayland`/`x11` 会映射到 `gpui_platform_linux/*`，而那个 crate 只在 Linux/FreeBSD 的
+# 依赖图里，所以**不能**给所有平台都开——改成按目标平台条件启用。
+gpui_platform = { git = "https://github.com/zed-industries/gpui", rev = "b17388eec520202445d1828b3f616aa64371f4ea", features = [
+    "font-kit",
+] }
+lx-core.workspace = true
+lx-service.workspace = true
+lx-audio.workspace = true
+base64.workspace = true
+regex.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+dirs = "6"
+unicode-segmentation = "1"
+# 与 gpui 的传递依赖同版本，避免拉第二份解码器。
+image = { version = "0.25.10", default-features = false, features = ["jpeg", "png", "webp", "gif", "bmp"] }
+
+[dev-dependencies]
+# 只有 cargo test 才会打开 test-support（提供 TestAppContext / 无头渲染 / 模拟输入）。
+# 这样正式构建仍然用默认 feature 集，不会多编一份 headless renderer。
+gpui = { git = "https://github.com/zed-industries/gpui", rev = "b17388eec520202445d1828b3f616aa64371f4ea", features = [
+    "test-support",
+] }
+
+# macOS 专属：把 Metal 着色器改成**运行期编译**。
+#
+# 为什么：`gpui_renderer_metal/build.rs` 在 macOS 目标上默认调 `xcrun metal` 编译
+# `src/shaders.metal` → 生成 `shaders.metallib`。而 `metal` 编译器属于**完整 Xcode**，
+# 只有 Command Line Tools 的机器上 `xcrun -sdk macosx metal -version` 会报
+#   xcrun: error: unable to find utility "metal", not a developer tool or in PATH
+# air/metallib 这一步直接失败，整个构建无法完成。
+#
+# 打开 `runtime_shaders` 后，build.rs 只把 `scene.h` + `shaders.metal` 拼成
+# `stitched_shaders.metal` 源码，渲染器在 `MetalRenderer::new_internal` 里用
+# `device.newLibraryWithSource_options_error(...)` 现场编译，全程不需要 metal 工具链。
+# 代价只是启动时多编译一次着色器（毫秒级，一次性）。
+#
+# 注意：这个 feature 定义在 `gpui_renderer_metal` 上，gpui 自己没有转发，所以这里
+# 直接以同 rev、同包名声明一个依赖把 feature 打开 —— Cargo 的特性对同一 package
+# 实例是统一的，gpui 内部那份也会跟着变成 runtime_shaders。
+[target.'cfg(target_os = "macos")'.dependencies]
+# macOS 系统媒体接管（控制中心 / 媒体键）需要 MediaPlayer 框架的 objc2 绑定。
+# 只在 macOS 编译；版本对齐 gpui 已用的 objc2 0.6.5 / objc2-foundation 0.3.2。
+# `objc2-app-kit` + `objc2-core-foundation` + `block2` 是 `MPMediaItemArtwork`（封面）
+# 的 `initWithBoundsSize:requestHandler:` 需要的（block 必须返回 NSImage）。
+objc2-media-player = { version = "0.3.2", features = ["objc2-app-kit", "objc2-core-foundation", "block2"] }
+objc2-foundation = "0.3.2"
+objc2 = "0.6.5"
+block2 = "0.6.2"
+objc2-app-kit = { version = "0.3.2", default-features = false, features = [
+    "std",
+    "NSImage",
+    # 「减少动效」系统偏好（NSWorkspace.accessibilityDisplayShouldReduceMotion）：
+    # 读了它才能把 `cx.set_reduce_motion(...)` 接上，动画在系统开了减少动效时自动降级。
+    # 这个 category 在 NSAccessibility 文件里，需要 NSWorkspace + NSAccessibility 两个 feature。
+    "NSWorkspace",
+    "NSAccessibility",
+] }
+objc2-core-foundation = "0.3.2"
+objc2-quartz-core = { version = "0.3.2", default-features = false, features = ["CALayer", "CATextLayer", "CATransaction", "objc2-core-graphics", "objc2-core-foundation"] }
+objc2-core-graphics = { version = "0.3.2", default-features = false, features = ["CGColor", "CGImage", "CGColorSpace", "CGDataProvider"] }
+# 拿窗口的 NSView 指针（`HasWindowHandle`），用于把 Metal drawable 3 → 2（见 mac_drawable.rs）。
+raw-window-handle = "0.6"
+gpui_renderer_metal = { git = "https://github.com/zed-industries/gpui", rev = "b17388eec520202445d1828b3f616aa64371f4ea", features = [
+    "runtime_shaders",
+] }
+
+# 只有 Linux/FreeBSD 需要 wayland/x11（见上面对 `gpui_platform_linux` 的说明）。
+[target.'cfg(any(target_os = "linux", target_os = "freebsd"))'.dependencies]
+gpui_platform = { git = "https://github.com/zed-industries/gpui", rev = "b17388eec520202445d1828b3f616aa64371f4ea", features = [
+    "wayland",
+    "x11",
+] }

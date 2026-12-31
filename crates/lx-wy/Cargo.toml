@@ -1,0 +1,22 @@
+# Modified by RLxMusic from LX Music AM. See NOTICE and docs/audit.md.
+[package]
+name = "lx-wy"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "wy adapter, ported from LX Music musicSdk/wy"
+
+[dependencies]
+lx-core.workspace = true
+aes.workspace = true
+cbc.workspace = true
+ecb.workspace = true
+num-bigint.workspace = true
+hex.workspace = true
+base64.workspace = true
+rand.workspace = true
+chrono.workspace = true
+futures.workspace = true
+
+[dev-dependencies]
+tokio.workspace = true

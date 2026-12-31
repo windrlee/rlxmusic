@@ -1,0 +1,117 @@
+RLxMusic supplemental third-party notices
+
+These packages use the license texts listed below. Author credits come from
+Cargo manifests or AUTHORS. Copyright lines are preserved where supplied.
+Contact addresses are omitted. This supplement accompanies NOTICE.
+
+anes 0.1.6
+Authors listed by upstream: Robert Vojta
+Upstream: https://github.com/zrzka/anes-rs
+Source archive: https://static.crates.io/crates/anes/anes-0.1.6.crate
+Archive SHA-256: 4b46cbb362ab8752921c97e041f5e366ee6297bd428a31275b9fcf1e380f7299
+Declared license: MIT OR Apache-2.0
+Selected license: Apache-2.0 (LICENSE)
+
+dasp_sample 0.11.0
+Authors listed by upstream: mitchmindtree
+Upstream: https://github.com/rustaudio/sample.git
+Source archive: https://static.crates.io/crates/dasp_sample/dasp_sample-0.11.0.crate
+Archive SHA-256: 0c87e182de0887fd5361989c677c4e8f5000cd9491d6d563161a8f3a5519fc7f
+Declared license: MIT OR Apache-2.0
+Selected license: Apache-2.0 (LICENSE)
+
+dwrote 0.11.5
+Authors listed by upstream: The Servo Project Developers, Vladimir Vukicevic
+Upstream: https://github.com/servo/dwrote-rs
+Source archive: https://static.crates.io/crates/dwrote/dwrote-0.11.5.crate
+Archive SHA-256: 9e1b35532432acc8b19ceed096e35dfa088d3ea037fe4f3c085f1f97f33b4d02
+Declared license: MPL-2.0
+Selected license: MPL-2.0 (licenses/upstream/f4bbcd200ad42bbb2fe2faf67e87e8619fafc17a.txt)
+The unmodified Source Code Form is available from the source archive above under MPL 2.0.
+
+gl_generator 0.14.0
+Authors listed by upstream: Brendan Zabarauskas, Corey Richardson, Arseny Kapoulkine
+Copyright 2015 Brendan Zabarauskas and the gl-rs developers
+Copyright 2015-2016 Brendan Zabarauskas and the gl-rs developers
+Upstream: https://github.com/brendanzab/gl-rs/
+Source archive: https://static.crates.io/crates/gl_generator/gl_generator-0.14.0.crate
+Archive SHA-256: 1a95dfc23a2b4a9a2f5ab41d194f8bfda3cabec42af4e39f08c339eb2a0c124d
+Declared license: Apache-2.0
+Selected license: Apache-2.0 (LICENSE)
+
+khronos_api 3.1.0
+Authors listed by upstream: Brendan Zabarauskas, Corey Richardson, Arseny Kapoulkine, Pierre Krieger
+Copyright 2015 Brendan Zabarauskas and the gl-rs developers
+Upstream: https://github.com/brendanzab/gl-rs/
+Source archive: https://static.crates.io/crates/khronos_api/khronos_api-3.1.0.crate
+Archive SHA-256: e2db585e1d738fc771bf08a151420d3ed193d9d895a36df7f6f8a9456b911ddc
+Declared license: Apache-2.0
+Selected license: Apache-2.0 (LICENSE)
+
+ndk-context 0.1.1
+Authors listed by upstream: The Rust Windowing contributors
+Upstream: https://github.com/rust-windowing/android-ndk-rs
+Source archive: https://static.crates.io/crates/ndk-context/ndk-context-0.1.1.crate
+Archive SHA-256: 27b02d87554356db9e9a873add8782d4ea6e3e58ea071a9adb9a2e8ddb884a8b
+Declared license: MIT OR Apache-2.0
+Selected license: Apache-2.0 (LICENSE)
+
+pathfinder_geometry 0.5.1
+Authors listed by upstream: Patrick Walton
+Copyright © 2019 The Pathfinder Project Developers.
+Copyright © 2020 The Pathfinder Project Developers.
+Upstream: https://github.com/servo/pathfinder
+Source archive: https://static.crates.io/crates/pathfinder_geometry/pathfinder_geometry-0.5.1.crate
+Archive SHA-256: 0b7b7e7b4ea703700ce73ebf128e1450eb69c3a8329199ffbfb9b2a0418e5ad3
+Declared license: MIT/Apache-2.0
+Selected license: Apache-2.0 (LICENSE)
+
+r-efi 5.3.0
+Authors listed by upstream: Alex James, Ayush Singh, Boris-Chengbiao Zhou, Bret Barkelew, Christopher Zurcher, David Rheinsberg, Dmitry Mostovenko, Hiroki Tokunaga, Joe Richey, John Schock, Michael Kubacki, Oliver Smith-Denny, Richard Wiedenhöft, Rob Bradford ,, Tom Gundersen, Trevor Gross
+Copyright (C) 2017-2023 Red Hat, Inc.
+Copyright (C) 2019-2023 Microsoft Corporation
+Copyright (C) 2022-2023 David Rheinsberg
+Upstream: https://github.com/r-efi/r-efi
+Source archive: https://static.crates.io/crates/r-efi/r-efi-5.3.0.crate
+Archive SHA-256: 69cdb34c158ceb288df11e18b4bd39de994f6657d83847bdffdbd7f346754b0f
+Declared license: MIT OR Apache-2.0 OR LGPL-2.1-or-later
+Selected license: Apache-2.0 (LICENSE)
+
+r-efi 6.0.0
+Authors listed by upstream: Alan Egerton, Alex James, Ayush Singh, Boris-Chengbiao Zhou, Bret Barkelew, Christopher Zurcher, David Rheinsberg, Dmitry Mostovenko, Hiroki Tokunaga, Joe Richey, John Schock, Michael Kubacki, Oliver Smith-Denny, Richard Wiedenhöft, Rob Bradford ,, Tom Gundersen, Trevor Gross
+Copyright (C) 2017-2023 Red Hat, Inc.
+Copyright (C) 2019-2023 Microsoft Corporation
+Copyright (C) 2022-2023 David Rheinsberg
+Upstream: https://github.com/r-efi/r-efi
+Source archive: https://static.crates.io/crates/r-efi/r-efi-6.0.0.crate
+Archive SHA-256: f8dcc9c7d52a811697d2151c701e0d08956f92b0e24136cf4cf27b57a6a0d9bf
+Declared license: MIT OR Apache-2.0 OR LGPL-2.1-or-later
+Selected license: Apache-2.0 (LICENSE)
+
+seahash 4.1.0
+Authors listed by upstream: ticki, Tom Almeida
+Upstream: https://gitlab.redox-os.org/redox-os/seahash
+Source archive: https://static.crates.io/crates/seahash/seahash-4.1.0.crate
+Archive SHA-256: 1c107b6f4780854c8b126e228ea8869f4d7b71260f962fefb57b996b8959ba6b
+Declared license: MIT
+Selected license: MIT (licenses/upstream/9cf106272ac3b56b0c4c80218e8fc10a664ca5f4.txt)
+
+winapi-i686-pc-windows-gnu 0.4.0
+Authors listed by upstream: Peter Atashian
+Copyright © 2016 winapi-rs developers
+Copyright © 2016-2018 winapi-rs developers
+Upstream: https://github.com/retep998/winapi-rs
+Source archive: https://static.crates.io/crates/winapi-i686-pc-windows-gnu/winapi-i686-pc-windows-gnu-0.4.0.crate
+Archive SHA-256: ac3b87c63620426dd9b991e5ce0329eff545bccbbb34f3be09ff6fb6ab51b7b6
+Declared license: MIT/Apache-2.0
+Selected license: Apache-2.0 (LICENSE)
+
+winapi-x86_64-pc-windows-gnu 0.4.0
+Authors listed by upstream: Peter Atashian
+Copyright © 2016 winapi-rs developers
+Copyright © 2016-2018 winapi-rs developers
+Upstream: https://github.com/retep998/winapi-rs
+Source archive: https://static.crates.io/crates/winapi-x86_64-pc-windows-gnu/winapi-x86_64-pc-windows-gnu-0.4.0.crate
+Archive SHA-256: 712e227841d057c1ee1cd2fb22fa7e5a5461ae8e48fa2ca79ec42cfc1931183f
+Declared license: MIT/Apache-2.0
+Selected license: Apache-2.0 (LICENSE)

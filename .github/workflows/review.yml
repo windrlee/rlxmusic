@@ -1,0 +1,88 @@
+name: Private candidate checks
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    needs: licenses
+    if: github.event.repository.private
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-15-intel, macos-15, windows-2025, ubuntu-24.04]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONUTF8: '1'
+      CARGO_INCREMENTAL: '0'
+      CARGO_PROFILE_DEV_DEBUG: '0'
+      CARGO_PROFILE_TEST_DEBUG: '0'
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - run: python3 tools/bundle_js.py --check
+      - run: python3 tools/review.py
+      - run: python3 tools/platforms.py
+      - run: python3 tools/upstream.py
+      - name: Install Linux dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libxkbcommon-dev libxkbcommon-x11-dev libwayland-dev libvulkan-dev libasound2-dev libfontconfig1-dev libssl-dev libxcb1-dev libxcb-xkb-dev libx11-xcb-dev libx11-dev libxrender-dev libxi-dev libxrandr-dev libxcursor-dev libxkbfile-dev libclang-dev libudev-dev libdbus-1-dev libzstd-dev libfreetype6-dev dpkg-dev desktop-file-utils squashfs-tools
+      - name: Configure Windows GNU
+        if: runner.os == 'Windows'
+        run: |
+          toolchain="$(awk -F'"' '/^channel =/{print $2}' rust-toolchain.toml)-x86_64-pc-windows-gnu"
+          rustup toolchain install "$toolchain" --profile minimal
+          echo "RUSTUP_TOOLCHAIN=$toolchain" >> "$GITHUB_ENV"
+          test -x /mingw64/bin/gcc.exe || test -x /c/mingw64/bin/gcc.exe || command -v gcc
+          if test -x /c/mingw64/bin/gcc.exe; then echo 'C:\mingw64\bin' >> "$GITHUB_PATH"; fi
+      - name: Locate Windows SDK shader compiler
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $fxc = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\*\x64\fxc.exe" | Sort-Object FullName -Descending | Select-Object -First 1
+          if (!$fxc) { throw "Windows SDK fxc.exe missing" }
+          "GPUI_FXC_PATH=$($fxc.FullName)" >> $env:GITHUB_ENV
+      - name: Build and test
+        run: |
+          args=()
+          if [[ "$RUNNER_OS" == Windows ]]; then args+=(--config .cargo/config-windows.toml); fi
+          cargo build --locked -p rlxmusic "${args[@]}"
+          cargo test --locked --workspace --lib --bins --test sandbox "${args[@]}"
+          cargo test --locked -p lx-service --lib --features bili-metadata "${args[@]}" shell_tests
+          cargo test --locked -p lx-service --lib --features bili "${args[@]}" shell_tests
+  metadata:
+    needs: licenses
+    if: github.event.repository.private && startsWith(github.ref, 'refs/heads/ci/opensource-')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Check metadata without requesting audio
+        run: cargo test --locked -p lx-service --test metadata_https -- --ignored --nocapture --test-threads=1
+  licenses:
+    if: github.event.repository.private
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - run: cargo fetch --locked
+      - run: python3 tools/inventory.py --all-targets --strict
+      - run: python3 tools/sources.py
+      - run: git diff --exit-code --stat -- docs/dependencies.tsv
+      - run: python3 tools/desktop_deps.py
+      - run: python3 tools/test_audit.py
+      - run: python3 tools/desktop_notices.py --all-modes

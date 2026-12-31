@@ -1,0 +1,38 @@
+/target
+*.exe
+*.pdb
+# CodeGraph 的本地索引（工具行为，不属于源码）
+.codegraph/
+# 歌曲源脚本一律不入库（版权合规：本仓库只提供沙箱，不分发任何源）
+*.user.js
+*音源*.js
+lx-music-source*.js
+# 本地音乐 / 下载产物一律不入库（用户自己的音频文件）
+*.mp3
+*.m4a
+*.flac
+*.wav
+*.ogg
+*.opus
+*.aac
+*.aiff
+*.aif
+
+.DS_Store
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.log
+*.sqlite*
+*.bundle
+*.har
+*.js
+!crates/lx-userapi/src/js/buffer.js
+!crates/lx-userapi/src/js/prelude.js
+userapi/
+cache/
+store/
+.pi/
+__pycache__/

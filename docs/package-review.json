@@ -1,0 +1,86 @@
+{
+  "macos-arm": {
+    "sdk": {
+      "status": "approved",
+      "evidence": "macOS SDK 15.5，仅限当前站外 ZIP。核对 Xcode 协议 2.4 及 8 个包内文件，没有附带 SDK、系统框架或编译工具。见 docs/distribution.md。"
+    },
+    "runtime": {
+      "status": "approved",
+      "evidence": "默认构建的静态打包检查。22 个直接系统链接，无 LC_RPATH、额外运行库或插件。启动与设备实测归入 artifact。"
+    },
+    "notices": {
+      "status": "approved",
+      "evidence": "实际 ZIP 的通知与对应目标独立生成结果一致。432 项依赖及构建工具，18 份锁定 MPL 源码，无 bili-dl。",
+      "bili_included": false
+    },
+    "artifact": {
+      "status": "blocked",
+      "evidence": "解压、文件权限、内容摘要及临时签名验证通过。交叉编译。待 ARM 设备启动及播放测试。 同一 ZIP 生成的本地 DMG 通过 hdiutil verify，未另做安装测试。",
+      "file": "RLxMusic-Community-0.1.0-macos-arm64.zip",
+      "sha256": "10961db85b1b4b5d4df69aa71bc4188edda9efa025ce51376ba8bcd3695d76b8",
+      "mode": "default",
+      "version": "0.1.0",
+      "local_dmg_sha256": "c6ace6479fff52eae8344d386e9e0e8703649d708aecd724b41f1981c7385615"
+    }
+  },
+  "macos-intel": {
+    "sdk": {
+      "status": "approved",
+      "evidence": "macOS SDK 15.5，仅限当前站外 ZIP。核对 Xcode 协议 2.4 及 8 个包内文件，没有附带 SDK、系统框架或编译工具。见 docs/distribution.md。"
+    },
+    "runtime": {
+      "status": "approved",
+      "evidence": "默认构建的静态打包检查。21 个直接系统链接，无 LC_RPATH、额外运行库或插件。启动与设备实测归入 artifact。"
+    },
+    "notices": {
+      "status": "approved",
+      "evidence": "实际 ZIP 的通知与对应目标独立生成结果一致。437 项依赖及构建工具，18 份锁定 MPL 源码，无 bili-dl。",
+      "bili_included": false
+    },
+    "artifact": {
+      "status": "approved",
+      "evidence": "macOS 15.8.3 Intel。使用绑定摘要的 ZIP 临时解压，校验签名和架构，独立配置启动。运行 12.1 秒，3 秒本地 WAV 播放开始、结束事件齐全，无播放失败。实机确认窗口及声音正常。未测试公证、升级和平台联网。 同一 ZIP 生成的本地 DMG 通过 hdiutil verify，未另做安装测试。",
+      "file": "RLxMusic-Community-0.1.0-macos-x86_64.zip",
+      "sha256": "d70176f93c5792e3c689a08fb6bfb5b224175de59258c61cfeaf25642891aa77",
+      "mode": "default",
+      "version": "0.1.0",
+      "local_dmg_sha256": "a9670faf0407d4dbadd116222bfeaf347d1a6d1c6f4f08251c3ee1c1965493b6"
+    }
+  },
+  "linux": {
+    "sdk": {
+      "status": "blocked",
+      "evidence": "待核对构建工具生成内容及打包范围。"
+    },
+    "runtime": {
+      "status": "blocked",
+      "evidence": "待检查动态库、静态链接及随附运行时。"
+    },
+    "notices": {
+      "status": "blocked",
+      "evidence": "三种模式通知包已独立验证，含 MPL 对应源码。待在实际打包产物内核对。"
+    },
+    "artifact": {
+      "status": "blocked",
+      "evidence": "已配置 ZIP 和原生安装包构建及草稿流程，待目标系统构建、校验和实机验收。"
+    }
+  },
+  "windows": {
+    "sdk": {
+      "status": "blocked",
+      "evidence": "待核对 Windows SDK 生成的着色器。"
+    },
+    "runtime": {
+      "status": "blocked",
+      "evidence": "待检查动态库、静态链接及随附运行时。"
+    },
+    "notices": {
+      "status": "blocked",
+      "evidence": "三种模式通知包已独立验证，含 MPL 对应源码。待在实际打包产物内核对。"
+    },
+    "artifact": {
+      "status": "blocked",
+      "evidence": "已配置 ZIP 和原生安装包构建及草稿流程，待目标系统构建、校验和实机验收。"
+    }
+  }
+}

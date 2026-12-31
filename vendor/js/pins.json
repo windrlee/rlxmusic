@@ -1,0 +1,20 @@
+{
+  "base64-js": {
+    "repo": "beatgammit/base64-js",
+    "ver": "1.5.1",
+    "LICENSE": "6d52b8acfbe771e96a1b862c620f00efd7d48d1e",
+    "index.js": "0599f3e4a67e0a0ceba72b6c863dcf1be0db9247"
+  },
+  "ieee754": {
+    "repo": "feross/ieee754",
+    "ver": "1.2.1",
+    "LICENSE": "5aac82c78c2d9982865f4432ab6a9b5d77aa9245",
+    "index.js": "81d26c343c93dcd538f21bd085f9678ef16f1768"
+  },
+  "buffer": {
+    "repo": "feross/buffer",
+    "ver": "6.0.3",
+    "LICENSE": "d6bf75dcf1f6f701d4a8fc502f01f93e9d1284f2",
+    "index.js": "7a0e9c2a123bc9d26c20bb3de4a3c4e49b24ee40"
+  }
+}

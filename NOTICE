@@ -1,0 +1,54 @@
+RLxMusic
+This product is a pure-Rust (GPUI) rewrite of parts of LX Music desktop:
+  lx-music-desktop, Copyright lyswhut and contributors
+  https://github.com/lyswhut/lx-music-desktop
+  Licensed under the Apache License, Version 2.0
+
+Ported from it (logic re-implemented in Rust, with changes noted in the code):
+  - src/renderer/utils/musicSdk/{kw,kg,tx,wy,mg}  -> crates/lx-{kw,kg,tx,wy,mg}
+  - src/main/modules/userApi (custom source API)   -> crates/lx-userapi
+  - LX Music v2 MusicInfo shapes and toOldMusicInfo -> crates/lx-core
+  - Backend protocol layer via lx-music-am (Apache-2.0, xiehuanyi)
+
+Earlier WY attribution via LX Music Desktop and LX Music AM:
+  - Binaryify/NeteaseCloudMusicApi, Copyright (c) 2013-2022 Binaryify
+    MIT license included in licenses/Binaryify-MIT.txt
+    https://github.com/Binaryify/NeteaseCloudMusicApi
+    Includes attribution for util/crypto.js and related WY references.
+    See docs/source-policy.md for historical license evidence.
+
+Bundled third-party code:
+  - buffer 6.0.3 (MIT, Feross Aboukhadijeh and contributors),
+    base64-js (MIT), ieee754 (BSD-3-Clause) in
+    crates/lx-userapi/src/js/buffer.js
+  - Optional bili-dl (Apache-2.0), https://github.com/xiehuanyi/bili-dl
+  - Slider widget ported from hummingbird (Apache-2.0) -> app/src/widgets/slider.rs
+  - GPUI Metal renderer (Apache-2.0, Zed Industries), modified for compact
+    depth buffers in vendor/gpui_renderer_metal
+  - D3D11 shaders built from GPUI source on Windows (Apache-2.0)
+  - See licenses/LX-AM-NOTICE.txt (original upstream notice, historical
+    component list), licenses/LX-Desktop-supplement.txt, and docs/audit.md.
+  - Buffer 6.0.3 by Feross Aboukhadijeh and contributors, base64-js 1.5.1
+    by Jameson Little and ieee754 1.2.1 by Fair Oaks Labs, Inc. are bundled
+    locally from pinned inputs. Complete license texts are in licenses/.
+
+RLxMusic is a shell player: it bundles no music resources and no custom
+source scripts. Users import their own source scripts at runtime.
+
+The user interface is original; it is not affiliated with or endorsed by
+the LX Music authors or any music service provider.
+
+Supplemental package credits, source archives and license choices are in
+licenses/ATTRIBUTIONS.txt. Include this file and the referenced license texts.
+
+The source archive map in docs/sources.tsv identifies Cargo dependencies by
+version and archive checksum or upstream Git revision. MPL-2.0 packages are
+unmodified external dependencies. Their source archives are listed there
+under the corresponding package names. See
+licenses/upstream/f4bbcd200ad42bbb2fe2faf67e87e8619fafc17a.txt for the MPL-2.0 text.
+
+The objc2 family uses the upstream licensing statement in
+licenses/upstream/540ae4c81adb5f64a9f61e222b688880da24300e.txt.
+block2, objc2 and objc2-encode list Mads Marquart as author. These three
+packages and objc2-foundation are MIT licensed. See
+licenses/upstream/9cf106272ac3b56b0c4c80218e8fc10a664ca5f4.txt.

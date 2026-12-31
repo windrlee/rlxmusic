@@ -1,0 +1,16 @@
+[package]
+name = "lx-audio"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "播放引擎：解码与输出"
+
+[dependencies]
+lx-core.workspace = true
+# rodio 自带 cpal 输出与 symphonia 解码；symphonia-all 覆盖 aac / isomp4(m4a) / flac / mp3 / vorbis / wav。
+rodio = { version = "0.23", features = ["symphonia-all"] }
+reqwest.workspace = true
+tokio.workspace = true
+# macOS 专用：解码线程 → 无锁环形缓冲 → 实时回调只搬样本（rtrb 不分配、不阻塞）。
+# 只有 mac_stream.rs 用得到，但 workspace 里已经有这个 crate（rodio 的依赖），加进来不增体积。
+rtrb = "0.3"

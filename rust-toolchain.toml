@@ -1,0 +1,29 @@
+# 钉死工具链，三平台共用（mac / Windows / Linux）。
+#
+# 为什么必须是 1.100.0：
+#   gpui 的 git rev `b17388e` 自带 `rust-toolchain.toml`（channel = "1.100.0"），
+#   它的 `gpui_scheduler::test_scheduler` 是**无条件编译**的模块，里面用了
+#   `std::mem::DropGuard`（`#![feature(drop_guard)]`）——该特性在 1.100.0 才稳定。
+#   用更老的 stable（如 1.99.x）会直接报：
+#     error[E0658]: use of unstable library feature `drop_guard`
+#       --> crates/gpui_scheduler/src/test_scheduler.rs:680
+#   而且这是库本身的代码，没有任何 feature flag 能关掉，只能升工具链。
+#
+# 本文件让 `cargo` / `rustup` 在仓库内自动切到 1.100.0（首次会自动下载），
+# 换机器不用再手动装。
+#
+# ⚠️ Windows + mingw（机器上没有 MSVC 链接器）时的一个坑：
+#   rustup 的 *default host* 是 msvc，所以 `channel = "1.100.0"` 会被解析成
+#   `1.100.0-x86_64-pc-windows-msvc` —— 即使你已经 `rustup default stable-x86_64-pc-windows-gnu`。
+#   本机没有 VS / Windows SDK 的 link.exe 时构建会挂在：
+#     error: linking with `link.exe` failed ... link: extra operand '...rcgu.o'
+#   （PATH 里只有 git-bash 和 coreutils 的同名 `link.exe`，被当成了链接器）。
+#   解决 —— 给这个仓库写一次**目录级 override**（优先级高于本文件，不影响其他平台）：
+#     rustup override set stable-x86_64-pc-windows-gnu
+#   或只对单条命令生效：
+#     cargo +stable-x86_64-pc-windows-gnu win-build
+#   stable 现在已是 1.100.1，满足 gpui 的 `>= 1.100.0`，不必再装 1.100.0-gnu 变体。
+[toolchain]
+channel = "1.100.0"
+profile = "minimal"
+components = ["rustfmt", "clippy"]

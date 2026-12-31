@@ -1,0 +1,81 @@
+{
+  "privacy": {
+    "status": "approved",
+    "evidence": "docs/audit.md#privacy",
+    "scope": "核查专用词表、历史、日志、截图与二进制元数据。"
+  },
+  "upstream": {
+    "status": "notice",
+    "evidence": "docs/audit.md#upstream",
+    "scope": "已核对移植范围、原文、修改标记和署名。待确认补充说明适用范围和缓存、分发条件。",
+    "notice": "docs/source-policy.md#upstream",
+    "package_risk": "docs/source-policy.md#packages"
+  },
+  "assets": {
+    "status": "approved",
+    "evidence": "docs/audit.md#assets",
+    "scope": "核验图标、滑块、Metal 修改及 D3D11 预编译资源出处和分发权。"
+  },
+  "js": {
+    "status": "approved",
+    "evidence": "docs/audit.md#js",
+    "scope": "核对压缩包内各模块的确切版本、原始版权声明与完整许可证。"
+  },
+  "dependencies": {
+    "status": "approved",
+    "evidence": "docs/audit.md#dependencies",
+    "scope": "仅限源码。核对随仓文件、署名、固定依赖来源和锁文件。SDK、运行时及安装包通知另行检查。"
+  },
+  "bili": {
+    "status": "notice",
+    "evidence": "docs/audit.md#bili",
+    "scope": "默认依赖图不含可选服务。已核对查询和完整模式的依赖与命令边界。待确认接口、内容和下载实现的分发权限。",
+    "notice": "docs/source-policy.md#bili",
+    "package_risk": "docs/source-policy.md#packages"
+  },
+  "scripts": {
+    "status": "approved",
+    "evidence": "docs/audit.md#scripts",
+    "scope": "审核脚本联网范围、运行隔离、自动恢复、缓存与下载权限。"
+  },
+  "ci": {
+    "status": "approved",
+    "evidence": "docs/audit.md#ci",
+    "scope": "dc81c05 的私有四平台构建、测试通过，已核对任务状态、失败日志和产物配置。独立联网结果归入平台条目。后续改动需重跑。"
+  },
+  "kw": {
+    "status": "known-risk",
+    "evidence": "docs/audit.md#kw--kg--tx--wy--mg",
+    "scope": "源码和安装包均记录 TME 第 10.4(6) 项适用性风险。本机元数据五项通过。待核验旧接口及图片域名、客户端字段、歌单与歌词缓存使用范围。",
+    "notice": "docs/source-policy.md#tme",
+    "package_risk": "docs/source-policy.md#packages"
+  },
+  "kg": {
+    "status": "known-risk",
+    "evidence": "docs/audit.md#kw--kg--tx--wy--mg",
+    "scope": "源码和安装包均记录 TME 第 10.4(6) 项适用性风险。本机数字歌单与网页首屏均通过。待核验网页分页、标识转换与歌曲详情接口、歌词副本使用范围。",
+    "notice": "docs/source-policy.md#tme",
+    "package_risk": "docs/source-policy.md#packages"
+  },
+  "tx": {
+    "status": "known-risk",
+    "evidence": "docs/audit.md#kw--kg--tx--wy--mg",
+    "scope": "源码和安装包均记录 TME 第 10.4(6) 项适用性风险。本机搜索本轮通过，曾有业务码 2001。待核验搜索、分享短链、评论、歌词与封面接口使用范围。",
+    "notice": "docs/source-policy.md#tme",
+    "package_risk": "docs/source-policy.md#packages"
+  },
+  "wy": {
+    "status": "notice",
+    "evidence": "docs/audit.md#kw--kg--tx--wy--mg",
+    "scope": "已补充 Binaryify 历史 MIT 原文和署名，精确移植版本未知。另核对受限歌单凭据、评论及歌词接口使用范围。",
+    "notice": "docs/source-policy.md#wy",
+    "package_risk": "docs/source-policy.md#packages"
+  },
+  "mg": {
+    "status": "notice",
+    "evidence": "docs/audit.md#kw--kg--tx--wy--mg",
+    "scope": "本机元数据五项通过，远端连通性待复测。待核验备用端口、歌单、封面与歌词接口使用范围。",
+    "notice": "docs/source-policy.md#mg",
+    "package_risk": "docs/source-policy.md#packages"
+  }
+}

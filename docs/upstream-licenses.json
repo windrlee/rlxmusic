@@ -1,0 +1,870 @@
+{
+  "accesskit 0.25.2": {
+    "files": {
+      "LICENSE-APACHE": [
+        "1b5ec8b78e237b5c3b3d812a7c0a6589d0f7161d",
+        "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+      ],
+      "LICENSE-MIT": [
+        "31aa79387f27e730e33d871925e152e35e428031",
+        "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+      ]
+    },
+    "repo": "AccessKit/accesskit",
+    "revision": "f3026222559c7f5f46d8f25cb7404de68eb149f0"
+  },
+  "accesskit_atspi_common 0.21.2": {
+    "files": {
+      "LICENSE-APACHE": [
+        "1b5ec8b78e237b5c3b3d812a7c0a6589d0f7161d",
+        "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+      ],
+      "LICENSE-MIT": [
+        "31aa79387f27e730e33d871925e152e35e428031",
+        "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+      ]
+    },
+    "repo": "AccessKit/accesskit",
+    "revision": "6d0a5fef47a2b4a4395b8689eb6db9d35874f7f8"
+  },
+  "accesskit_consumer 0.39.3": {
+    "files": {
+      "LICENSE-APACHE": [
+        "1b5ec8b78e237b5c3b3d812a7c0a6589d0f7161d",
+        "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+      ],
+      "LICENSE-MIT": [
+        "31aa79387f27e730e33d871925e152e35e428031",
+        "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+      ]
+    },
+    "repo": "AccessKit/accesskit",
+    "revision": "6d0a5fef47a2b4a4395b8689eb6db9d35874f7f8"
+  },
+  "accesskit_macos 0.27.3": {
+    "files": {
+      "LICENSE-APACHE": [
+        "1b5ec8b78e237b5c3b3d812a7c0a6589d0f7161d",
+        "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+      ],
+      "LICENSE-MIT": [
+        "31aa79387f27e730e33d871925e152e35e428031",
+        "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+      ]
+    },
+    "repo": "AccessKit/accesskit",
+    "revision": "6d0a5fef47a2b4a4395b8689eb6db9d35874f7f8"
+  },
+  "accesskit_unix 0.24.2": {
+    "files": {
+      "LICENSE-APACHE": [
+        "1b5ec8b78e237b5c3b3d812a7c0a6589d0f7161d",
+        "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+      ],
+      "LICENSE-MIT": [
+        "31aa79387f27e730e33d871925e152e35e428031",
+        "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+      ]
+    },
+    "repo": "AccessKit/accesskit",
+    "revision": "6d0a5fef47a2b4a4395b8689eb6db9d35874f7f8"
+  },
+  "accesskit_windows 0.35.3": {
+    "files": {
+      "LICENSE-APACHE": [
+        "1b5ec8b78e237b5c3b3d812a7c0a6589d0f7161d",
+        "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+      ],
+      "LICENSE-MIT": [
+        "31aa79387f27e730e33d871925e152e35e428031",
+        "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+      ]
+    },
+    "repo": "AccessKit/accesskit",
+    "revision": "6d0a5fef47a2b4a4395b8689eb6db9d35874f7f8"
+  },
+  "alloc-stdlib 0.3.0": {
+    "files": {
+      "LICENSE": [
+        "cd496ba72eb37e83a44958358d1f89a8a28cbc15",
+        "c0c56f26d9c051cac4d200c34c84e7ae9aaa853e01a982a1df08b09931e518ae"
+      ]
+    },
+    "repo": "dropbox/rust-alloc-no-stdlib",
+    "revision": "0a81fd6928ea3b33c8cd484aa4575d50ffb98012"
+  },
+  "block2 0.5.1": {
+    "files": {
+      "LICENSE.txt": [
+        "e9ab3babc0d8602b83dccde8a462f8f3dc1e52ad",
+        "e353f37b12aefbb9f9b29490e837cfee05d9bda70804b3562839a3285c1df1e5"
+      ]
+    },
+    "repo": "madsmtm/objc2",
+    "revision": "4fc083f1c6d6784577e38b0ee8dbd344481e2fd2"
+  },
+  "block2 0.6.2": {
+    "files": {
+      "LICENSE.md": [
+        "540ae4c81adb5f64a9f61e222b688880da24300e",
+        "7f976f7e9cb2d87df7230606feb932c3f21ac0e664045a775b600046ff850c54"
+      ]
+    },
+    "repo": "madsmtm/objc2",
+    "revision": "b4167b582b2f75f9a1be75495c41b765344fd03c"
+  },
+  "dispatch2 0.3.1": {
+    "files": {
+      "LICENSE.md": [
+        "540ae4c81adb5f64a9f61e222b688880da24300e",
+        "7f976f7e9cb2d87df7230606feb932c3f21ac0e664045a775b600046ff850c54"
+      ]
+    },
+    "repo": "madsmtm/objc2",
+    "revision": "8852b424193ca41602281b3d7540d7c8ed51e49a"
+  },
+  "harfrust 0.5.2": {
+    "files": {
+      "LICENSE": [
+        "37f101a957ca24d9f8ecbb2db7dfc6268561b46d",
+        "3a7c3f0b887abb7c638faf022d29257418458614c6724b120ceeffb279f9c7d2"
+      ]
+    },
+    "repo": "harfbuzz/harfrust",
+    "revision": "efdae3142ab76a2f1524d72cff9e3dfdc5afd7ca"
+  },
+  "jni 0.22.5": {
+    "files": {
+      "LICENSE-APACHE": [
+        "16fe87b06e802f094b3fbb0894b137bca2b16ef1",
+        "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+      ],
+      "LICENSE-MIT": [
+        "74323882c4eeb6ce9f75f1f3269d212038f394d2",
+        "fea1d5bf3dd71605ce5d7d2ff695c1837e914c77195e523a86b5391716477960"
+      ]
+    },
+    "repo": "jni-rs/jni-rs",
+    "revision": "f396f5a9d21583e62df38d78bb66b705167bdde3"
+  },
+  "jni-macros 0.22.5": {
+    "files": {
+      "LICENSE-APACHE": [
+        "16fe87b06e802f094b3fbb0894b137bca2b16ef1",
+        "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+      ],
+      "LICENSE-MIT": [
+        "74323882c4eeb6ce9f75f1f3269d212038f394d2",
+        "fea1d5bf3dd71605ce5d7d2ff695c1837e914c77195e523a86b5391716477960"
+      ]
+    },
+    "repo": "jni-rs/jni-rs",
+    "revision": "f396f5a9d21583e62df38d78bb66b705167bdde3"
+  },
+  "jni-sys-macros 0.4.1": {
+    "files": {
+      "LICENSE-APACHE": [
+        "8f71f43fee3f78649d238238cbde51e6d7055c82",
+        "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08"
+      ],
+      "LICENSE-MIT": [
+        "2008402b8a1299cf118ea38e02116bfcc72e53c3",
+        "1d85bd754b04ceec93e98e890edd1fa3c6a22e81bcb32135806beeccefa51cd1"
+      ]
+    },
+    "repo": "jni-rs/jni-sys",
+    "revision": "64d77b7a5f119d7b55b4e2c169a4668067ff59e6"
+  },
+  "lofty 0.26.0": {
+    "files": {
+      "LICENSE-APACHE": [
+        "2021b79f0b52e9b67ee3f38c0421350d08ab3955",
+        "33ee463a651c2dd0417e68e97d97c811c7bb19280c2116bff9906fe8d2718551"
+      ],
+      "LICENSE-MIT": [
+        "5b0302859e3c0fb9f4ab6d36f821dfc2d4572d70",
+        "0884e92e74c08412d08bb7cbd121e3c09cbf2ae357972440b06f81b3305b0176"
+      ]
+    },
+    "repo": "Serial-ATA/lofty-rs",
+    "revision": "bdd04c1ee9e89ed1972a8eb9bf6320746748f896"
+  },
+  "lofty_attr 0.14.0": {
+    "files": {
+      "LICENSE-APACHE": [
+        "2021b79f0b52e9b67ee3f38c0421350d08ab3955",
+        "33ee463a651c2dd0417e68e97d97c811c7bb19280c2116bff9906fe8d2718551"
+      ],
+      "LICENSE-MIT": [
+        "5b0302859e3c0fb9f4ab6d36f821dfc2d4572d70",
+        "0884e92e74c08412d08bb7cbd121e3c09cbf2ae357972440b06f81b3305b0176"
+      ]
+    },
+    "repo": "Serial-ATA/lofty-rs",
+    "revision": "2e7481b7d6fcea998e69be8e8d27ed9fab4910a9"
+  },
+  "lyon_geom 1.0.20": {
+    "files": {
+      "LICENSE-APACHE": [
+        "47f4fd0e8982271e9b7662380fae36a1ac007cf1",
+        "216486f29671a4262efe32af6d84a75bef398127f8c5f369b5c8305983887a06"
+      ],
+      "LICENSE-MIT": [
+        "e6d4b179949c58d7a4143d661ccdfecabcebcf54",
+        "80f275e90d799911ed3830a7f242a2ef5a4ade2092fe0aa07bfb2d2cf2f2b95e"
+      ]
+    },
+    "repo": "nical/lyon",
+    "revision": "db98d26a1a90076a7a894262dcb51117eef643c8"
+  },
+  "lyon_path 1.0.19": {
+    "files": {
+      "LICENSE-APACHE": [
+        "47f4fd0e8982271e9b7662380fae36a1ac007cf1",
+        "216486f29671a4262efe32af6d84a75bef398127f8c5f369b5c8305983887a06"
+      ],
+      "LICENSE-MIT": [
+        "e6d4b179949c58d7a4143d661ccdfecabcebcf54",
+        "80f275e90d799911ed3830a7f242a2ef5a4ade2092fe0aa07bfb2d2cf2f2b95e"
+      ]
+    },
+    "repo": "nical/lyon",
+    "revision": "56219c95c658d4f39de7b190d98e57d5773ba241"
+  },
+  "mac-notification-sys 0.6.16": {
+    "files": {
+      "LICENSE-Apache": [
+        "8dada3edaf50dbc082c9a125058f25def75e625a",
+        "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
+      ],
+      "LICENSE-MIT": [
+        "a6a98a84ac3f77aa01837efa8f4ddf70fa8f5b62",
+        "1299b4d9d15e9d67e4ac0e7d47ae9404887ca3cf0764aadeec7588d5a6e8e0cc"
+      ]
+    },
+    "repo": "h4llow3En/mac-notification-sys",
+    "revision": "84e2028314b03e481a7f6890973a992b0c733301"
+  },
+  "ndk 0.9.0": {
+    "files": {
+      "LICENSE-APACHE": [
+        "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+        "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      ],
+      "LICENSE-MIT": [
+        "9cf106272ac3b56b0c4c80218e8fc10a664ca5f4",
+        "508a77d2e7b51d98adeed32648ad124b7b30241a8e70b2e72c99f92d8e5874d1"
+      ]
+    },
+    "repo": "rust-mobile/ndk",
+    "revision": "49bbbba16c58ff63cb8a0ad0eca5a9fb7ecaec25"
+  },
+  "ndk-sys 0.6.0+11769913": {
+    "files": {
+      "LICENSE-APACHE": [
+        "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+        "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      ],
+      "LICENSE-MIT": [
+        "9cf106272ac3b56b0c4c80218e8fc10a664ca5f4",
+        "508a77d2e7b51d98adeed32648ad124b7b30241a8e70b2e72c99f92d8e5874d1"
+      ]
+    },
+    "repo": "rust-mobile/ndk",
+    "revision": "49bbbba16c58ff63cb8a0ad0eca5a9fb7ecaec25"
+  },
+  "objc-sys 0.3.5": {
+    "files": {
+      "LICENSE.txt": [
+        "e9ab3babc0d8602b83dccde8a462f8f3dc1e52ad",
+        "e353f37b12aefbb9f9b29490e837cfee05d9bda70804b3562839a3285c1df1e5"
+      ]
+    },
+    "repo": "madsmtm/objc2",
+    "revision": "4fc083f1c6d6784577e38b0ee8dbd344481e2fd2"
+  },
+  "objc2 0.5.3": {
+    "files": {
+      "LICENSE.txt": [
+        "e9ab3babc0d8602b83dccde8a462f8f3dc1e52ad",
+        "e353f37b12aefbb9f9b29490e837cfee05d9bda70804b3562839a3285c1df1e5"
+      ]
+    },
+    "repo": "madsmtm/objc2",
+    "revision": "5237cbf081d04ef75a1f6a207b4018e7c1ae7438"
+  },
+  "objc2 0.6.5": {
+    "files": {
+      "LICENSE.md": [
+        "540ae4c81adb5f64a9f61e222b688880da24300e",
+        "7f976f7e9cb2d87df7230606feb932c3f21ac0e664045a775b600046ff850c54"
+      ]
+    },
+    "repo": "madsmtm/objc2",
+    "revision": "d7d2fa23ceaa5e6096c923b081040e5d81b3b9df"
+  },
+  "objc2-app-kit 0.2.2": {
+    "files": {
+      "LICENSE.txt": [
+        "e9ab3babc0d8602b83dccde8a462f8f3dc1e52ad",
+        "e353f37b12aefbb9f9b29490e837cfee05d9bda70804b3562839a3285c1df1e5"
+      ]
+    },
+    "repo": "madsmtm/objc2",
+    "revision": "e282618be4c3a3b9542957e0c8540e9588472ce8"
+  },
+  "objc2-app-kit 0.3.2": {
+    "files": {
+      "LICENSE.md": [
+        "540ae4c81adb5f64a9f61e222b688880da24300e",
+        "7f976f7e9cb2d87df7230606feb932c3f21ac0e664045a775b600046ff850c54"
+      ]
+    },
+    "repo": "madsmtm/objc2",
+    "revision": "7b1abfd750a2cacaea71d6a56ecfb83cb7de560b"
+  },
+  "objc2-audio-toolbox 0.3.2": {
+    "files": {
+      "LICENSE.md": [
+        "540ae4c81adb5f64a9f61e222b688880da24300e",
+        "7f976f7e9cb2d87df7230606feb932c3f21ac0e664045a775b600046ff850c54"
+      ]
+    },
+    "repo": "madsmtm/objc2",
+    "revision": "7b1abfd750a2cacaea71d6a56ecfb83cb7de560b"
+  },
+  "objc2-av-foundation 0.3.2": {
+    "files": {
+      "LICENSE.md": [
+        "540ae4c81adb5f64a9f61e222b688880da24300e",
+        "7f976f7e9cb2d87df7230606feb932c3f21ac0e664045a775b600046ff850c54"
+      ]
+    },
+    "repo": "madsmtm/objc2",
+    "revision": "7b1abfd750a2cacaea71d6a56ecfb83cb7de560b"
+  },
+  "objc2-avf-audio 0.3.2": {
+    "files": {
+      "LICENSE.md": [
+        "540ae4c81adb5f64a9f61e222b688880da24300e",
+        "7f976f7e9cb2d87df7230606feb932c3f21ac0e664045a775b600046ff850c54"
+      ]
+    },
+    "repo": "madsmtm/objc2",
+    "revision": "7b1abfd750a2cacaea71d6a56ecfb83cb7de560b"
+  },
+  "objc2-core-audio 0.3.2": {
+    "files": {
+      "LICENSE.md": [
+        "540ae4c81adb5f64a9f61e222b688880da24300e",
+        "7f976f7e9cb2d87df7230606feb932c3f21ac0e664045a775b600046ff850c54"
+      ]
+    },
+    "repo": "madsmtm/objc2",
+    "revision": "7b1abfd750a2cacaea71d6a56ecfb83cb7de560b"
+  },
+  "objc2-core-audio-types 0.3.2": {
+    "files": {
+      "LICENSE.md": [
+        "540ae4c81adb5f64a9f61e222b688880da24300e",
+        "7f976f7e9cb2d87df7230606feb932c3f21ac0e664045a775b600046ff850c54"
+      ]
+    },
+    "repo": "madsmtm/objc2",
+    "revision": "7b1abfd750a2cacaea71d6a56ecfb83cb7de560b"
+  },
+  "objc2-core-data 0.2.2": {
+    "files": {
+      "LICENSE.txt": [
+        "e9ab3babc0d8602b83dccde8a462f8f3dc1e52ad",
+        "e353f37b12aefbb9f9b29490e837cfee05d9bda70804b3562839a3285c1df1e5"
+      ]
+    },
+    "repo": "madsmtm/objc2",
+    "revision": "e282618be4c3a3b9542957e0c8540e9588472ce8"
+  },
+  "objc2-core-foundation 0.3.2": {
+    "files": {
+      "LICENSE.md": [
+        "540ae4c81adb5f64a9f61e222b688880da24300e",
+        "7f976f7e9cb2d87df7230606feb932c3f21ac0e664045a775b600046ff850c54"
+      ]
+    },
+    "repo": "madsmtm/objc2",
+    "revision": "7b1abfd750a2cacaea71d6a56ecfb83cb7de560b"
+  },
+  "objc2-core-graphics 0.3.2": {
+    "files": {
+      "LICENSE.md": [
+        "540ae4c81adb5f64a9f61e222b688880da24300e",
+        "7f976f7e9cb2d87df7230606feb932c3f21ac0e664045a775b600046ff850c54"
+      ]
+    },
+    "repo": "madsmtm/objc2",
+    "revision": "7b1abfd750a2cacaea71d6a56ecfb83cb7de560b"
+  },
+  "objc2-core-image 0.2.2": {
+    "files": {
+      "LICENSE.txt": [
+        "e9ab3babc0d8602b83dccde8a462f8f3dc1e52ad",
+        "e353f37b12aefbb9f9b29490e837cfee05d9bda70804b3562839a3285c1df1e5"
+      ]
+    },
+    "repo": "madsmtm/objc2",
+    "revision": "e282618be4c3a3b9542957e0c8540e9588472ce8"
+  },
+  "objc2-core-text 0.3.2": {
+    "files": {
+      "LICENSE.md": [
+        "540ae4c81adb5f64a9f61e222b688880da24300e",
+        "7f976f7e9cb2d87df7230606feb932c3f21ac0e664045a775b600046ff850c54"
+      ]
+    },
+    "repo": "madsmtm/objc2",
+    "revision": "7b1abfd750a2cacaea71d6a56ecfb83cb7de560b"
+  },
+  "objc2-core-video 0.3.2": {
+    "files": {
+      "LICENSE.md": [
+        "540ae4c81adb5f64a9f61e222b688880da24300e",
+        "7f976f7e9cb2d87df7230606feb932c3f21ac0e664045a775b600046ff850c54"
+      ]
+    },
+    "repo": "madsmtm/objc2",
+    "revision": "7b1abfd750a2cacaea71d6a56ecfb83cb7de560b"
+  },
+  "objc2-encode 4.1.0": {
+    "files": {
+      "LICENSE.md": [
+        "540ae4c81adb5f64a9f61e222b688880da24300e",
+        "7f976f7e9cb2d87df7230606feb932c3f21ac0e664045a775b600046ff850c54"
+      ]
+    },
+    "repo": "madsmtm/objc2",
+    "revision": "8d214f5477365ffcbcbb7de058c86ed9a518efb7"
+  },
+  "objc2-foundation 0.2.2": {
+    "files": {
+      "LICENSE.txt": [
+        "e9ab3babc0d8602b83dccde8a462f8f3dc1e52ad",
+        "e353f37b12aefbb9f9b29490e837cfee05d9bda70804b3562839a3285c1df1e5"
+      ]
+    },
+    "repo": "madsmtm/objc2",
+    "revision": "e282618be4c3a3b9542957e0c8540e9588472ce8"
+  },
+  "objc2-foundation 0.3.2": {
+    "files": {
+      "LICENSE.md": [
+        "540ae4c81adb5f64a9f61e222b688880da24300e",
+        "7f976f7e9cb2d87df7230606feb932c3f21ac0e664045a775b600046ff850c54"
+      ]
+    },
+    "repo": "madsmtm/objc2",
+    "revision": "7b1abfd750a2cacaea71d6a56ecfb83cb7de560b"
+  },
+  "objc2-io-surface 0.3.2": {
+    "files": {
+      "LICENSE.md": [
+        "540ae4c81adb5f64a9f61e222b688880da24300e",
+        "7f976f7e9cb2d87df7230606feb932c3f21ac0e664045a775b600046ff850c54"
+      ]
+    },
+    "repo": "madsmtm/objc2",
+    "revision": "7b1abfd750a2cacaea71d6a56ecfb83cb7de560b"
+  },
+  "objc2-media-player 0.3.2": {
+    "files": {
+      "LICENSE.md": [
+        "540ae4c81adb5f64a9f61e222b688880da24300e",
+        "7f976f7e9cb2d87df7230606feb932c3f21ac0e664045a775b600046ff850c54"
+      ]
+    },
+    "repo": "madsmtm/objc2",
+    "revision": "7b1abfd750a2cacaea71d6a56ecfb83cb7de560b"
+  },
+  "objc2-metal 0.2.2": {
+    "files": {
+      "LICENSE.txt": [
+        "e9ab3babc0d8602b83dccde8a462f8f3dc1e52ad",
+        "e353f37b12aefbb9f9b29490e837cfee05d9bda70804b3562839a3285c1df1e5"
+      ]
+    },
+    "repo": "madsmtm/objc2",
+    "revision": "e282618be4c3a3b9542957e0c8540e9588472ce8"
+  },
+  "objc2-metal 0.3.2": {
+    "files": {
+      "LICENSE.md": [
+        "540ae4c81adb5f64a9f61e222b688880da24300e",
+        "7f976f7e9cb2d87df7230606feb932c3f21ac0e664045a775b600046ff850c54"
+      ]
+    },
+    "repo": "madsmtm/objc2",
+    "revision": "7b1abfd750a2cacaea71d6a56ecfb83cb7de560b"
+  },
+  "objc2-quartz-core 0.2.2": {
+    "files": {
+      "LICENSE.txt": [
+        "e9ab3babc0d8602b83dccde8a462f8f3dc1e52ad",
+        "e353f37b12aefbb9f9b29490e837cfee05d9bda70804b3562839a3285c1df1e5"
+      ]
+    },
+    "repo": "madsmtm/objc2",
+    "revision": "e282618be4c3a3b9542957e0c8540e9588472ce8"
+  },
+  "objc2-quartz-core 0.3.2": {
+    "files": {
+      "LICENSE.md": [
+        "540ae4c81adb5f64a9f61e222b688880da24300e",
+        "7f976f7e9cb2d87df7230606feb932c3f21ac0e664045a775b600046ff850c54"
+      ]
+    },
+    "repo": "madsmtm/objc2",
+    "revision": "7b1abfd750a2cacaea71d6a56ecfb83cb7de560b"
+  },
+  "objc2-security 0.3.2": {
+    "files": {
+      "LICENSE.md": [
+        "540ae4c81adb5f64a9f61e222b688880da24300e",
+        "7f976f7e9cb2d87df7230606feb932c3f21ac0e664045a775b600046ff850c54"
+      ]
+    },
+    "repo": "madsmtm/objc2",
+    "revision": "7b1abfd750a2cacaea71d6a56ecfb83cb7de560b"
+  },
+  "objc2-ui-kit 0.3.2": {
+    "files": {
+      "LICENSE.md": [
+        "540ae4c81adb5f64a9f61e222b688880da24300e",
+        "7f976f7e9cb2d87df7230606feb932c3f21ac0e664045a775b600046ff850c54"
+      ]
+    },
+    "repo": "madsmtm/objc2",
+    "revision": "7b1abfd750a2cacaea71d6a56ecfb83cb7de560b"
+  },
+  "objc2-uniform-type-identifiers 0.3.2": {
+    "files": {
+      "LICENSE.md": [
+        "540ae4c81adb5f64a9f61e222b688880da24300e",
+        "7f976f7e9cb2d87df7230606feb932c3f21ac0e664045a775b600046ff850c54"
+      ]
+    },
+    "repo": "madsmtm/objc2",
+    "revision": "7b1abfd750a2cacaea71d6a56ecfb83cb7de560b"
+  },
+  "objc2-user-notifications 0.3.2": {
+    "files": {
+      "LICENSE.md": [
+        "540ae4c81adb5f64a9f61e222b688880da24300e",
+        "7f976f7e9cb2d87df7230606feb932c3f21ac0e664045a775b600046ff850c54"
+      ]
+    },
+    "repo": "madsmtm/objc2",
+    "revision": "7b1abfd750a2cacaea71d6a56ecfb83cb7de560b"
+  },
+  "ogg_pager 0.8.0": {
+    "files": {
+      "LICENSE-APACHE": [
+        "2021b79f0b52e9b67ee3f38c0421350d08ab3955",
+        "33ee463a651c2dd0417e68e97d97c811c7bb19280c2116bff9906fe8d2718551"
+      ],
+      "LICENSE-MIT": [
+        "5b0302859e3c0fb9f4ab6d36f821dfc2d4572d70",
+        "0884e92e74c08412d08bb7cbd121e3c09cbf2ae357972440b06f81b3305b0176"
+      ]
+    },
+    "repo": "Serial-ATA/lofty-rs",
+    "revision": "0c9c8222fb78d870b3b7068645197cc16c63560d"
+  },
+  "pathfinder_simd 0.5.7": {
+    "files": {
+      "LICENSE-APACHE": [
+        "16fe87b06e802f094b3fbb0894b137bca2b16ef1",
+        "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+      ],
+      "LICENSE-MIT": [
+        "25597d5838fa4cd7ff5c3c2bb1d1b4c3731eda7f",
+        "0621878e61f0d0fda054bcbe02df75192c28bde1ecc8289cbd86aeba2dd72720"
+      ]
+    },
+    "repo": "servo/pathfinder",
+    "revision": "c1baff34ca00e0fa77d9f5ca015dbbdc0b5268c0"
+  },
+  "perf-event-open-sys2 5.0.6": {
+    "files": {
+      "LICENSE-APACHE": [
+        "16fe87b06e802f094b3fbb0894b137bca2b16ef1",
+        "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+      ],
+      "LICENSE-MIT": [
+        "31aa79387f27e730e33d871925e152e35e428031",
+        "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+      ]
+    },
+    "repo": "Phantomical/perf-event",
+    "revision": "6e5e01cfec051b6ed683376bbd27be2198c4fca0"
+  },
+  "perf-event2 0.7.4": {
+    "files": {
+      "LICENSE-APACHE": [
+        "16fe87b06e802f094b3fbb0894b137bca2b16ef1",
+        "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+      ],
+      "LICENSE-MIT": [
+        "31aa79387f27e730e33d871925e152e35e428031",
+        "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+      ]
+    },
+    "repo": "Phantomical/perf-event",
+    "revision": "aa2a46d2929f6b063dfb6be71881977dd79dc83f"
+  },
+  "profiling 1.0.18": {
+    "files": {
+      "LICENSE-APACHE": [
+        "139dce95d473c201a8561ef17536314d8b8cda65",
+        "10d30a673cd5e9349bdc02aeb48f14b3386d27d0da32df8f0a555d4aa16aa551"
+      ],
+      "LICENSE-MIT": [
+        "6a84e059ad8b43e03c2b06bc2af4dc1d8442808d",
+        "c8167fdeeed46d3f244d3f85c5bf998ce889343691c32be2c61a8bc4b5c08333"
+      ]
+    },
+    "repo": "aclysma/profiling",
+    "revision": "8271551172eb6fa4cba47369aedd93790c623df9"
+  },
+  "profiling-procmacros 1.0.18": {
+    "files": {
+      "LICENSE-APACHE": [
+        "139dce95d473c201a8561ef17536314d8b8cda65",
+        "10d30a673cd5e9349bdc02aeb48f14b3386d27d0da32df8f0a555d4aa16aa551"
+      ],
+      "LICENSE-MIT": [
+        "6a84e059ad8b43e03c2b06bc2af4dc1d8442808d",
+        "c8167fdeeed46d3f244d3f85c5bf998ce889343691c32be2c61a8bc4b5c08333"
+      ]
+    },
+    "repo": "aclysma/profiling",
+    "revision": "8271551172eb6fa4cba47369aedd93790c623df9"
+  },
+  "rquickjs-core 0.15.0": {
+    "files": {
+      "LICENSE": [
+        "3aa726b708598dbbf587e7ca2dcd0eff4987bef7",
+        "976ad3d07927343ab99b31510625acba89eac8e0e517c712925620ddeda91b70"
+      ]
+    },
+    "repo": "DelSkayn/rquickjs",
+    "revision": "65683b3eb73a1818287357ddf2c3fddd23d281d4"
+  },
+  "rquickjs-sys 0.15.0": {
+    "files": {
+      "LICENSE": [
+        "3aa726b708598dbbf587e7ca2dcd0eff4987bef7",
+        "976ad3d07927343ab99b31510625acba89eac8e0e517c712925620ddeda91b70"
+      ]
+    },
+    "repo": "DelSkayn/rquickjs",
+    "revision": "65683b3eb73a1818287357ddf2c3fddd23d281d4"
+  },
+  "spirv 0.4.0+sdk-1.4.341.0": {
+    "files": {
+      "LICENSE": [
+        "d645695673349e3947e8e5ae42332d0ac3164cd7",
+        "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      ]
+    },
+    "repo": "gfx-rs/rspirv",
+    "revision": "8afc3d0ac8e158128cd1410bb2e4b4c26ab11bb4"
+  },
+  "symphonia 0.5.5": {
+    "files": {
+      "LICENSE": [
+        "f4bbcd200ad42bbb2fe2faf67e87e8619fafc17a",
+        "c76f740d1521b9bed9ca7a04ad526c310493c62621b1341d623b431736533b30"
+      ]
+    },
+    "repo": "pdeljanov/Symphonia",
+    "revision": "6d533f26150953a882a6a111ebd13f0abf7129d5"
+  },
+  "symphonia-bundle-flac 0.5.5": {
+    "files": {
+      "LICENSE": [
+        "f4bbcd200ad42bbb2fe2faf67e87e8619fafc17a",
+        "c76f740d1521b9bed9ca7a04ad526c310493c62621b1341d623b431736533b30"
+      ]
+    },
+    "repo": "pdeljanov/Symphonia",
+    "revision": "6d533f26150953a882a6a111ebd13f0abf7129d5"
+  },
+  "symphonia-bundle-mp3 0.5.5": {
+    "files": {
+      "LICENSE": [
+        "f4bbcd200ad42bbb2fe2faf67e87e8619fafc17a",
+        "c76f740d1521b9bed9ca7a04ad526c310493c62621b1341d623b431736533b30"
+      ]
+    },
+    "repo": "pdeljanov/Symphonia",
+    "revision": "6d533f26150953a882a6a111ebd13f0abf7129d5"
+  },
+  "symphonia-codec-aac 0.5.5": {
+    "files": {
+      "LICENSE": [
+        "f4bbcd200ad42bbb2fe2faf67e87e8619fafc17a",
+        "c76f740d1521b9bed9ca7a04ad526c310493c62621b1341d623b431736533b30"
+      ]
+    },
+    "repo": "pdeljanov/Symphonia",
+    "revision": "6d533f26150953a882a6a111ebd13f0abf7129d5"
+  },
+  "symphonia-codec-adpcm 0.5.5": {
+    "files": {
+      "LICENSE": [
+        "f4bbcd200ad42bbb2fe2faf67e87e8619fafc17a",
+        "c76f740d1521b9bed9ca7a04ad526c310493c62621b1341d623b431736533b30"
+      ]
+    },
+    "repo": "pdeljanov/Symphonia",
+    "revision": "6d533f26150953a882a6a111ebd13f0abf7129d5"
+  },
+  "symphonia-codec-alac 0.5.5": {
+    "files": {
+      "LICENSE": [
+        "f4bbcd200ad42bbb2fe2faf67e87e8619fafc17a",
+        "c76f740d1521b9bed9ca7a04ad526c310493c62621b1341d623b431736533b30"
+      ]
+    },
+    "repo": "pdeljanov/Symphonia",
+    "revision": "6d533f26150953a882a6a111ebd13f0abf7129d5"
+  },
+  "symphonia-codec-pcm 0.5.5": {
+    "files": {
+      "LICENSE": [
+        "f4bbcd200ad42bbb2fe2faf67e87e8619fafc17a",
+        "c76f740d1521b9bed9ca7a04ad526c310493c62621b1341d623b431736533b30"
+      ]
+    },
+    "repo": "pdeljanov/Symphonia",
+    "revision": "6d533f26150953a882a6a111ebd13f0abf7129d5"
+  },
+  "symphonia-codec-vorbis 0.5.5": {
+    "files": {
+      "LICENSE": [
+        "f4bbcd200ad42bbb2fe2faf67e87e8619fafc17a",
+        "c76f740d1521b9bed9ca7a04ad526c310493c62621b1341d623b431736533b30"
+      ]
+    },
+    "repo": "pdeljanov/Symphonia",
+    "revision": "6d533f26150953a882a6a111ebd13f0abf7129d5"
+  },
+  "symphonia-core 0.5.5": {
+    "files": {
+      "LICENSE": [
+        "f4bbcd200ad42bbb2fe2faf67e87e8619fafc17a",
+        "c76f740d1521b9bed9ca7a04ad526c310493c62621b1341d623b431736533b30"
+      ]
+    },
+    "repo": "pdeljanov/Symphonia",
+    "revision": "6d533f26150953a882a6a111ebd13f0abf7129d5"
+  },
+  "symphonia-format-caf 0.5.5": {
+    "files": {
+      "LICENSE": [
+        "f4bbcd200ad42bbb2fe2faf67e87e8619fafc17a",
+        "c76f740d1521b9bed9ca7a04ad526c310493c62621b1341d623b431736533b30"
+      ]
+    },
+    "repo": "pdeljanov/Symphonia",
+    "revision": "6d533f26150953a882a6a111ebd13f0abf7129d5"
+  },
+  "symphonia-format-isomp4 0.5.5": {
+    "files": {
+      "LICENSE": [
+        "f4bbcd200ad42bbb2fe2faf67e87e8619fafc17a",
+        "c76f740d1521b9bed9ca7a04ad526c310493c62621b1341d623b431736533b30"
+      ]
+    },
+    "repo": "pdeljanov/Symphonia",
+    "revision": "6d533f26150953a882a6a111ebd13f0abf7129d5"
+  },
+  "symphonia-format-mkv 0.5.5": {
+    "files": {
+      "LICENSE": [
+        "f4bbcd200ad42bbb2fe2faf67e87e8619fafc17a",
+        "c76f740d1521b9bed9ca7a04ad526c310493c62621b1341d623b431736533b30"
+      ]
+    },
+    "repo": "pdeljanov/Symphonia",
+    "revision": "6d533f26150953a882a6a111ebd13f0abf7129d5"
+  },
+  "symphonia-format-ogg 0.5.5": {
+    "files": {
+      "LICENSE": [
+        "f4bbcd200ad42bbb2fe2faf67e87e8619fafc17a",
+        "c76f740d1521b9bed9ca7a04ad526c310493c62621b1341d623b431736533b30"
+      ]
+    },
+    "repo": "pdeljanov/Symphonia",
+    "revision": "6d533f26150953a882a6a111ebd13f0abf7129d5"
+  },
+  "symphonia-format-riff 0.5.5": {
+    "files": {
+      "LICENSE": [
+        "f4bbcd200ad42bbb2fe2faf67e87e8619fafc17a",
+        "c76f740d1521b9bed9ca7a04ad526c310493c62621b1341d623b431736533b30"
+      ]
+    },
+    "repo": "pdeljanov/Symphonia",
+    "revision": "6d533f26150953a882a6a111ebd13f0abf7129d5"
+  },
+  "symphonia-metadata 0.5.5": {
+    "files": {
+      "LICENSE": [
+        "f4bbcd200ad42bbb2fe2faf67e87e8619fafc17a",
+        "c76f740d1521b9bed9ca7a04ad526c310493c62621b1341d623b431736533b30"
+      ]
+    },
+    "repo": "pdeljanov/Symphonia",
+    "revision": "6d533f26150953a882a6a111ebd13f0abf7129d5"
+  },
+  "symphonia-utils-xiph 0.5.5": {
+    "files": {
+      "LICENSE": [
+        "f4bbcd200ad42bbb2fe2faf67e87e8619fafc17a",
+        "c76f740d1521b9bed9ca7a04ad526c310493c62621b1341d623b431736533b30"
+      ]
+    },
+    "repo": "pdeljanov/Symphonia",
+    "revision": "6d533f26150953a882a6a111ebd13f0abf7129d5"
+  },
+  "taffy 0.16.1": {
+    "files": {
+      "LICENSE": [
+        "f6b3d8f95569d0dfca076b6b24901b2a4a89aca8",
+        "f97daf1a0124413dccf399a4e6626b4b74acd05282f80b6d64ac82225650b77a"
+      ]
+    },
+    "repo": "DioxusLabs/taffy",
+    "revision": "d0ab9cf7344d702d2d24774d31e5237bde989c14"
+  },
+  "xim-ctext 0.3.0": {
+    "files": {
+      "LICENSE": [
+        "122b7734602689689ba95a48f5277d66f767e83c",
+        "efa1224931b98468f5005f77285457f8d2eab0a77a15941aa10abbab1ae9a74e"
+      ]
+    },
+    "repo": "Riey/xim-rs",
+    "revision": "16f35a2c881b815a2b6cdfd6687988e84f8447d8"
+  },
+  "xim-parser 0.2.1": {
+    "files": {
+      "LICENSE": [
+        "122b7734602689689ba95a48f5277d66f767e83c",
+        "efa1224931b98468f5005f77285457f8d2eab0a77a15941aa10abbab1ae9a74e"
+      ]
+    },
+    "repo": "Riey/xim-rs",
+    "revision": "16f35a2c881b815a2b6cdfd6687988e84f8447d8"
+  }
+}
