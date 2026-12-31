@@ -74,6 +74,10 @@ jobs:
       PLATFORM: ${{ matrix.target }}
       OUTPUT: ${{ github.workspace }}/../draft-output
     steps:
+      - name: Preserve repository bytes before checkout
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: git config --global core.autocrlf false
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
@@ -90,12 +94,15 @@ jobs:
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
-          git config --global core.autocrlf false
           $v = python -c "import tomllib; print(tomllib.load(open('rust-toolchain.toml','rb'))['toolchain']['channel'])"
           $toolchain = "$v-x86_64-pc-windows-gnu"
           rustup toolchain install $toolchain --profile minimal
           if ($LASTEXITCODE) { throw "Rust toolchain unavailable" }
           "RUSTUP_TOOLCHAIN=$toolchain" >> $env:GITHUB_ENV
+          $fxc = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\*\x64\fxc.exe" | Sort-Object FullName -Descending | Select-Object -First 1
+          if (!$fxc) { throw "Windows SDK shader compiler missing" }
+          "GPUI_FXC_PATH=$($fxc.FullName)" >> $env:GITHUB_ENV
+          $fxc.DirectoryName >> $env:GITHUB_PATH
           if (Test-Path C:\mingw64\bin\gcc.exe) { 'C:\mingw64\bin' >> $env:GITHUB_PATH }
           $nsis = "${env:ProgramFiles(x86)}\NSIS"
           if (!(Test-Path "$nsis\makensis.exe")) { choco install nsis -y --no-progress }

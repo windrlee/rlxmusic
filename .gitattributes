@@ -8,3 +8,4 @@
 /docs/*.tsv text eol=lf
 /NOTICE text eol=lf
 /LICENSE -text
+/vendor/gpui_renderer_metal/LICENSE-APACHE -text
