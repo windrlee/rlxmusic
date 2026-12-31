@@ -113,7 +113,7 @@ def stage(binary, destination):
     (contents / "Info.plist").write_bytes(plistlib.dumps(info))
     subprocess.run(["codesign", "--force", "--sign", "-", app], check=True)
     subprocess.run(["codesign", "--verify", "--strict", "--deep", app], check=True)
-    filename = f"RLxMusic-Community-{version}-macos-{arch}.zip"
+    filename = f"RLxMusic-{version}-macos-{arch}.zip"
     archive = destination / filename
     files = archive_app(app, archive)
     sha = hashlib.sha256(archive.read_bytes()).hexdigest()

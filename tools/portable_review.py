@@ -133,7 +133,7 @@ def stage(target, destination, objdump):
              "README.txt": usage()}
     version = tomllib.loads(Path("Cargo.toml").read_text(encoding="utf-8"))["workspace"]["package"]["version"]
     destination.mkdir(mode=0o700, exist_ok=False)
-    archive = destination / f"RLxMusic-Community-{version}-{target}-x86_64.zip"
+    archive = destination / f"RLxMusic-{version}-{target}-x86_64.zip"
     portable_zip(archive, files, name)
     sha = hashlib.sha256(archive.read_bytes()).hexdigest()
     (destination / "SHA256SUMS").write_text(f"{sha}  {archive.name}\n", encoding="ascii")

@@ -1,8 +1,8 @@
 ﻿Unicode true
 !include "MUI2.nsh"
-Name "RLxMusic Community"
+Name "RLxMusic"
 OutFile "${OUTPUT}"
-InstallDir "$LOCALAPPDATA\Programs\RLxMusic Community"
+InstallDir "$LOCALAPPDATA\Programs\RLxMusic"
 RequestExecutionLevel user
 SetCompressor /SOLID lzma
 !define MUI_ICON "..\assets\icon.ico"
@@ -18,7 +18,7 @@ SetCompressor /SOLID lzma
 !insertmacro MUI_UNPAGE_FINISH
 !insertmacro MUI_LANGUAGE "SimpChinese"
 
-Section "RLxMusic Community" SecApp
+Section "RLxMusic" SecApp
   SectionIn RO
   SetShellVarContext current
   SetOutPath "$INSTDIR"
@@ -28,15 +28,15 @@ Section "RLxMusic Community" SecApp
   File "${INPUT}\ThirdPartyNotices.zip"
   File "${INPUT}\README.txt"
   WriteUninstaller "$INSTDIR\Uninstall.exe"
-  CreateShortCut "$SMPROGRAMS\RLxMusic Community.lnk" "$INSTDIR\rlxmusic.exe"
-  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\RLxMusicCommunity" "DisplayName" "RLxMusic Community"
-  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\RLxMusicCommunity" "DisplayVersion" "${VERSION}"
-  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\RLxMusicCommunity" "UninstallString" '"$INSTDIR\Uninstall.exe"'
+  CreateShortCut "$SMPROGRAMS\RLxMusic.lnk" "$INSTDIR\rlxmusic.exe"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\RLxMusic" "DisplayName" "RLxMusic"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\RLxMusic" "DisplayVersion" "${VERSION}"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\RLxMusic" "UninstallString" '"$INSTDIR\Uninstall.exe"'
 SectionEnd
 
 Section "创建桌面快捷方式" SecDesktop
   SetShellVarContext current
-  CreateShortCut "$DESKTOP\RLxMusic Community.lnk" "$INSTDIR\rlxmusic.exe"
+  CreateShortCut "$DESKTOP\RLxMusic.lnk" "$INSTDIR\rlxmusic.exe"
 SectionEnd
 
 !insertmacro MUI_FUNCTION_DESCRIPTION_BEGIN
@@ -46,8 +46,8 @@ SectionEnd
 
 Section "Uninstall"
   SetShellVarContext current
-  Delete "$DESKTOP\RLxMusic Community.lnk"
-  Delete "$SMPROGRAMS\RLxMusic Community.lnk"
+  Delete "$DESKTOP\RLxMusic.lnk"
+  Delete "$SMPROGRAMS\RLxMusic.lnk"
   Delete "$INSTDIR\rlxmusic.exe"
   Delete "$INSTDIR\LICENSE"
   Delete "$INSTDIR\NOTICE"
@@ -55,5 +55,5 @@ Section "Uninstall"
   Delete "$INSTDIR\README.txt"
   Delete "$INSTDIR\Uninstall.exe"
   RMDir "$INSTDIR"
-  DeleteRegKey HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\RLxMusicCommunity"
+  DeleteRegKey HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\RLxMusic"
 SectionEnd

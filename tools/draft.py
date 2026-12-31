@@ -41,7 +41,7 @@ def prepare(tag, commit):
             break
         page += 1
     release = api("/releases", dict(tag_name=tag, target_commitish=commit, draft=True,
-                  prerelease=False, name="RLxMusic Community " + tag,
+                  prerelease=False, name="RLxMusic " + tag,
                   body="待验收。仅在四平台任务完成且 SHA256SUMS 齐全后复核。请勿直接发布。\n\n"
                        "macOS 使用临时签名，未公证。Windows 和 Linux 安装包未签名。"
                        "免责声明：不附带歌曲或音源脚本，未导入音源也可能联网。请遵守适用协议。平台接入、缓存及分发限制为已知风险，未确认获得专项授权。详见安装包使用说明。"))

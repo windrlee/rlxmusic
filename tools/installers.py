@@ -25,7 +25,7 @@ def version():
 def filenames(target, v):
     label = {"macos-arm": "macos-arm64", "macos-intel": "macos-x86_64",
              "linux": "linux-x86_64", "windows": "windows-x86_64"}[target]
-    stem = f"RLxMusic-Community-{v}-{label}"
+    stem = f"RLxMusic-{v}-{label}"
     suffix = {"windows": "-setup.exe", "linux": ".deb"}.get(target, ".dmg")
     return stem + ".zip", stem + suffix, stem + "-audit.json"
 

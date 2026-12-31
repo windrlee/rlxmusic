@@ -67,7 +67,7 @@ def mpl_sources(keys, sources, cache):
 
 
 def usage():
-    return """RLxMusic Community · 本地测试版
+    return """RLxMusic
 免责声明与已知风险
 本软件免费，供非商业学习研究使用。请遵守适用协议和法律，尊重版权。
 未提供歌曲或音源脚本。五个平台在线播放需自行导入有权使用的脚本。
